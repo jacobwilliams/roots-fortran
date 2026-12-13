@@ -1705,6 +1705,7 @@
     real(wp) :: a,b,fa,fb,c,u,fu,a0,b0,tol,d,fd
     real(wp) :: prof,e,fe,tmpc
 
+    iflag = 0
     a = ax
     b = bx
     fa = fax
@@ -1819,9 +1820,9 @@
         call bracket(a,b,tmpc,fa,fb,tol,d,fd)
         if ((abs(fa)<=me%ftol) .or. ((b-a)<=tol)) exit
 
-        if (itnum == me%maxiter) iflag = -2    ! maximum iterations reached
-
     end do
+
+    if (itnum > me%maxiter) iflag = -2    ! max iterations reached
 
     !return result:
     xzero = a
