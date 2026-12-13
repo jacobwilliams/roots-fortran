@@ -741,7 +741,7 @@
         end if
         fb=me%f(b)
         if (abs(fb)<=me%ftol) exit  ! absolute convergence in f
-        if ((fb*(fc/abs(fc)))>0.0_wp) then
+        if ((fb*sign(1.0_wp,fc))>0.0_wp) then
             c=a
             fc=fa
             d=b-a
