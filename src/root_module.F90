@@ -695,7 +695,7 @@
         tol1 = 2.0_wp*eps*abs(b)+0.5_wp*me%rtol
         xm = 0.5_wp*(c-b)
         if (abs(xm)<=tol1) exit
-        if (i==me%maxiter) then
+        if (i > me%maxiter) then
             iflag = -2  ! max iterations reached
             exit
         end if
@@ -1526,7 +1526,7 @@
         delta = (me%atol + me%rtol*abs(xcur))/2.0_wp
         sbis = (xblk - xcur)/2.0_wp
         if (abs(fcur) <= me%ftol .or. abs(sbis) < delta) exit ! converged
-        if (i == me%maxiter) then
+        if (i > me%maxiter) then
             iflag = -2 ! max iterations reached
             exit
         end if
