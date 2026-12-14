@@ -31,6 +31,8 @@ program root_tests
     integer :: num_of_problems
     integer,dimension(:),allocatable :: cases_to_run
     type(pyplot) :: stats_plot   !! pyplot handler
+    character(len=:),allocatable :: python !! python interpreter
+    logical :: make_plots
     integer,dimension(2),parameter :: figsize=[10,5] !! figure size for plogs
     character(len=10) :: r_str
     real(wp) :: atol, rtol, ftol
@@ -63,6 +65,9 @@ program root_tests
             'chandrupatla          ' ] !! method names - the order here is roughly the order of worst to best (see the root report output file). - but with bis and rf as the first wo
 
     integer,dimension(number_of_methods) :: number_of_wins, ivec, number_of_failures, ivec2
+
+    python = python_interpreter()
+    make_plots = .not. has_argument('--no-plots')
 
     select case (wp)
     case(real32)
@@ -184,7 +189,10 @@ program root_tests
     close(iunit_failed)
     close(iunit_results)
 
-    call stats_plot%savefig('stats_plot_'//kind_str//'.pdf',istat=istat,pyfile='stats_plot.py')
+    if (make_plots) then
+        call stats_plot%savefig('stats_plot_'//kind_str//'.pdf',istat=istat,&
+                                pyfile='stats_plot.py',python=python)
+    end if
 
     ! another summary:
     ivec  = [(i, i = 1, number_of_methods)]
@@ -208,6 +216,45 @@ program root_tests
 
     contains
 !*****************************************************************************************
+
+    function python_interpreter() result(exe)
+    !! the Python interpreter used to make the plots
+    !!
+    !! taken from the environment variable 'PYTHON' if it is set, otherwise 'python'
+
+        character(len=:), allocatable :: exe
+        integer :: n, stat
+
+        call get_environment_variable('PYTHON', length=n, status=stat)
+        if (stat == 0 .and. n > 0) then
+            allocate(character(len=n) :: exe)
+            call get_environment_variable('PYTHON', value=exe)
+        else
+            allocate(exe,source='python')
+        end if
+
+    end function python_interpreter
+
+    function has_argument(flag) result(found)
+    !! true if 'flag' is one of the command-line arguments
+
+        character(len=*), intent(in) :: flag
+        logical :: found
+
+        integer :: iarg, n
+        character(len=len(flag)+1) :: arg  ! one extra character,
+                                           ! so a longer flag doesn't match
+
+        found = .false.
+        do iarg = 1, command_argument_count()
+            call get_command_argument(iarg, value=arg, length=n)
+            if (n == len(flag) .and. arg == flag) then
+                found = .true.
+                exit
+            end if
+        end do
+
+    end function has_argument
 
     subroutine test()
 
@@ -2005,7 +2052,10 @@ program root_tests
                                 usetex=.true.,raw_strings=.true.)
             call plt%add_plot(xvec,yvec,label='f(x)',linestyle='-',markersize=5,linewidth=2,istat=istat)
             call plt%add_plot([xroot],[froot],label='root',linestyle='.',markersize=10,linewidth=2,istat=istat)
-            call plt%savefig(filename,istat=istat)
+
+            if (make_plots) then
+                call plt%savefig(filename,istat=istat,python=python)
+            end if
 
         end do
 
