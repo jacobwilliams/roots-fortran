@@ -1,0 +1,1351 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Root solvers for modern Fortran">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>All Procedures &ndash; roots-fortran
+</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">roots-fortran </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../sourcefile/root_module.f90.html">Source File</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12" id='text'>
+			 <h1>Procedures</h1>
+			 <table class="table table-striped">
+			 <thead><tr><th>Procedure</th><th>Location</th><th>Procedure Type</th><th>Description</th></tr></thead>
+			 <tbody>
+			   <tr>
+                 <td><a href='../proc/anderson_bjorck.html'>anderson_bjorck</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Compute the zero of the function f(x) in the interval ax,bx using the Anderson-Bjorck method.</p><a href="../proc/anderson_bjorck.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/anderson_bjorck_kroger.html'>anderson_bjorck_kroger</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Modified anderson-bjorck-king method. Same as <a href="../proc/anderson_bjorck.html">anderson_bjorck</a>, but with
+  an extra initial bisection step.</p><a href="../proc/anderson_bjorck_kroger.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/barycentric.html'>barycentric</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Barycentric interpolation method.</p><a href="../proc/barycentric.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/bdqrf.html'>bdqrf</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Bisected Direct Quadratic Regula Falsi (BDQRF) root solver method
+  to find the root of a 1D function.</p><a href="../proc/bdqrf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/bisect.html'>bisect</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Function</td>
+                 <td><p>Bisection step.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/bisection.html'>bisection</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Compute the zero of the function f(x) in the interval ax,bx using the bisection method.</p><a href="../proc/bisection.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/blendtf.html'>blendtf</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>BlendTF blended method of trisection and false position methods.</p><a href="../proc/blendtf.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/brent.html'>brent</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Find a zero of the function <script type="math/tex"> f(x) </script> in the given interval
+  <script type="math/tex"> [a_x,b_x] </script> to within a tolerance <script type="math/tex"> 4 \epsilon |x| + tol </script>,
+  where <script type="math/tex"> \epsilon </script> is the relative machine precision defined as
+  the smallest representable number such that <script type="math/tex"> 1.0 + \epsilon > 1.0 </script>.</p><a href="../proc/brent.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/brenth.html'>brenth</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Brent's method with hyperbolic extrapolation.</p><a href="../proc/brenth.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/brentq.html'>brentq</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Classic Brent's method to find a zero of the function f on the sign
+  changing interval [ax, bx], but with a different formula for the extrapolation step.</p><a href="../proc/brentq.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/chandrupatla.html'>chandrupatla</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Chandrupatla's method.</p><a href="../proc/chandrupatla.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/choose_best.html'>choose_best</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Given two points with two function evaluations, choose the best one
+(the one closest to the root).</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/converged.html'>converged</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Function</td>
+                 <td><p>Determines convergence in x based on if the reltol or abstol is satisfied.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/get_fa_fb.html'>get_fa_fb</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Returns the function values at <code>ax</code> and <code>bx</code> to start the root finding algorithm.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/illinois.html'>illinois</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Illinois method.</p><a href="../proc/illinois.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/initialize_root_solver.html'>initialize_root_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Initialize the <a href="../type/root_solver.html">root_solver</a> class.</p><a href="../proc/initialize_root_solver.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/itp.html'>itp</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Compute the zero of the function f(x) in the interval ax,bx using the
+  Interpolate Truncate and Project (ITP) method.</p><a href="../proc/itp.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/itp_optional_inputs.html'>itp_optional_inputs</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>For the <a href="../proc/itp.html">itp</a> method, set the optional inputs.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/lowercase.html'>lowercase</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Function</td>
+                 <td><p>lowercase a string.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/modab.html'>ModAB</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Ganchovski &amp; Traykov "Modified Anderson-Bjork" method (with 2026 improvements)</p><a href="../proc/modab.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/muller.html'>muller</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Improved Muller method (for real roots only).
+  Will fall back to bisection if any step fails.</p><a href="../proc/muller.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/parabolic.html'>parabolic</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Function</td>
+                 <td><p>Parabolic interpolation, with the option to fall back to bisection
+if the parabolic interpolation fails. Used by <a href="../proc/rbp.html">rbp</a>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/pegasus.html'>pegasus</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Pegasus method to find a root of f(x).</p><a href="../proc/pegasus.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/rbp.html'>rbp</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Regula Falsi-Bisection-Parabolic Algorithm (RBP)</p><a href="../proc/rbp.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/regula_falsi.html'>regula_falsi</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Compute the zero of the function f(x) in the interval ax,bx using the regula falsi method.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/regula_falsi_step.html'>regula_falsi_step</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Function</td>
+                 <td><p>Regula Falsi step.
+With a protection to fall back to bisection if:</p><a href="../proc/regula_falsi_step.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/ridders.html'>ridders</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Ridders method to find a root of f(x).</p><a href="../proc/ridders.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/root_name_to_method.html'>root_name_to_method</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Function</td>
+                 <td><p>Convert a root method name to the corresponding <a href="../type/root_method.html">root_method</a> enum type.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../interface/root_scalar.html'>root_scalar</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Interface</td>
+                 <td></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/root_scalar_by_name.html'>root_scalar_by_name</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Non-object-oriented wrapper.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/root_scalar_by_type.html'>root_scalar_by_type</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Non-object-oriented wrapper.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/secant.html'>secant</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Function</td>
+                 <td><p>Secent step.
+With a protection to fall back to bisection if:</p><a href="../proc/secant.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/solution.html'>solution</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Function</td>
+                 <td><p>Returns true if this is a solution and sets <code>xzero</code> and <code>fzero</code>.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/solve.html'>solve</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Main wrapper routine for all the methods.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/swap.html'>swap</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Swap two real(wp) values.</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/toms748.html'>toms748</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>TOMS748 rootfinding method.</p><a href="../proc/toms748.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			   <tr>
+                 <td><a href='../proc/zhang.html'>zhang</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>Subroutine</td>
+                 <td><p>Zhang's method (with corrections from Stage).</p><a href="../proc/zhang.html" class="pull-right"><emph>Read more&hellip;</emph></a></td>
+               </tr>
+			 </tbody></table>
+             <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: call~~graph~~CallGraph Pages: 1 -->
+<svg id="callgraphCallGraph" width="855pt" height="884pt"
+ viewBox="0.00 0.00 855.00 884.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="call~~graph~~CallGraph" class="graph" transform="scale(0.897562 0.897562) rotate(0) translate(4 981.27)">
+<title>call~~graph~~CallGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-981.27 948.58,-981.27 948.58,4 -4,4"/>
+<!-- interface~root_scalar -->
+<g id="call~~graph~~CallGraph_node1" class="node">
+<title>interface~root_scalar</title>
+<g id="a_call~~graph~~CallGraph_node1"><a xlink:href="../interface/root_scalar.html" xlink:title="root_scalar">
+<polygon fill="#a7506f" stroke="#a7506f" points="121.02,-935.27 51,-935.27 51,-911 121.02,-911 121.02,-935.27"/>
+<text xml:space="preserve" text-anchor="middle" x="86.01" y="-919.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">root_scalar</text>
+</a>
+</g>
+</g>
+<!-- proc~root_scalar_by_name -->
+<g id="call~~graph~~CallGraph_node30" class="node">
+<title>proc~root_scalar_by_name</title>
+<g id="a_call~~graph~~CallGraph_node30"><a xlink:href="../proc/root_scalar_by_name.html" xlink:title="root_scalar_by_name">
+<polygon fill="#d9534f" stroke="#d9534f" points="332.04,-956.27 208.02,-956.27 208.02,-932 332.04,-932 332.04,-956.27"/>
+<text xml:space="preserve" text-anchor="middle" x="270.03" y="-940.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">root_scalar_by_name</text>
+</a>
+</g>
+</g>
+<!-- interface~root_scalar&#45;&gt;proc~root_scalar_by_name -->
+<g id="call~~graph~~CallGraph_edge1" class="edge">
+<title>interface~root_scalar&#45;&gt;proc~root_scalar_by_name</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M121.25,-921.67C144.15,-923.06 175.03,-926.25 202.64,-929.95"/>
+<polygon fill="#000000" stroke="#000000" points="201.96,-933.39 212.34,-931.3 202.92,-926.45 201.96,-933.39"/>
+</g>
+<!-- proc~root_scalar_by_type -->
+<g id="call~~graph~~CallGraph_node31" class="node">
+<title>proc~root_scalar_by_type</title>
+<g id="a_call~~graph~~CallGraph_node31"><a xlink:href="../proc/root_scalar_by_type.html" xlink:title="root_scalar_by_type">
+<polygon fill="#d9534f" stroke="#d9534f" points="328.29,-914.27 211.77,-914.27 211.77,-890 328.29,-890 328.29,-914.27"/>
+<text xml:space="preserve" text-anchor="middle" x="270.03" y="-898.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">root_scalar_by_type</text>
+</a>
+</g>
+</g>
+<!-- interface~root_scalar&#45;&gt;proc~root_scalar_by_type -->
+<g id="call~~graph~~CallGraph_edge2" class="edge">
+<title>interface~root_scalar&#45;&gt;proc~root_scalar_by_type</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M121.25,-919.19C143.41,-916.63 173.06,-913.21 199.98,-910.1"/>
+<polygon fill="#000000" stroke="#000000" points="200.29,-913.59 209.82,-908.97 199.49,-906.64 200.29,-913.59"/>
+</g>
+<!-- proc~anderson_bjorck -->
+<g id="call~~graph~~CallGraph_node2" class="node">
+<title>proc~anderson_bjorck</title>
+<g id="a_call~~graph~~CallGraph_node2"><a xlink:href="../proc/anderson_bjorck.html" xlink:title="anderson_bjorck_solver%anderson_bjorck">
+<polygon fill="#d9534f" stroke="#d9534f" points="642.06,-738.27 407.79,-738.27 407.79,-714 642.06,-714 642.06,-738.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-722.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">anderson_bjorck_solver%anderson_bjorck</text>
+</a>
+</g>
+</g>
+<!-- proc~choose_best -->
+<g id="call~~graph~~CallGraph_node13" class="node">
+<title>proc~choose_best</title>
+<g id="a_call~~graph~~CallGraph_node13"><a xlink:href="../proc/choose_best.html" xlink:title="choose_best">
+<polygon fill="#d9534f" stroke="#d9534f" points="824.95,-595.27 747.43,-595.27 747.43,-571 824.95,-571 824.95,-595.27"/>
+<text xml:space="preserve" text-anchor="middle" x="786.19" y="-579.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">choose_best</text>
+</a>
+</g>
+</g>
+<!-- proc~anderson_bjorck&#45;&gt;proc~choose_best -->
+<g id="call~~graph~~CallGraph_edge4" class="edge">
+<title>proc~anderson_bjorck&#45;&gt;proc~choose_best</title>
+<path fill="none" stroke="#000000" d="M642.21,-720.17C656.06,-716.68 669.59,-711.82 681.81,-705.13 724.35,-681.85 756.97,-633.54 773.4,-605.19"/>
+<polygon fill="#000000" stroke="#000000" points="776.32,-607.16 778.16,-596.72 770.21,-603.73 776.32,-607.16"/>
+</g>
+<!-- proc~converged -->
+<g id="call~~graph~~CallGraph_node14" class="node">
+<title>proc~converged</title>
+<g id="a_call~~graph~~CallGraph_node14"><a xlink:href="../proc/converged.html" xlink:title="root_solver%converged">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="854.58,-511.27 717.81,-511.27 717.81,-487 854.58,-487 854.58,-511.27"/>
+<text xml:space="preserve" text-anchor="middle" x="786.19" y="-495.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">root_solver%converged</text>
+</a>
+</g>
+</g>
+<!-- proc~anderson_bjorck&#45;&gt;proc~converged -->
+<g id="call~~graph~~CallGraph_edge5" class="edge">
+<title>proc~anderson_bjorck&#45;&gt;proc~converged</title>
+<path fill="none" stroke="#000000" d="M642.33,-726.92C656.97,-722.54 670.69,-715.63 681.81,-705.13 742.74,-647.66 661.92,-582.53 717.81,-520.13 718.27,-519.62 718.74,-519.12 719.23,-518.63"/>
+<polygon fill="#000000" stroke="#000000" points="721.1,-521.61 726.77,-512.66 716.75,-516.13 721.1,-521.61"/>
+</g>
+<!-- proc~secant -->
+<g id="call~~graph~~CallGraph_node32" class="node">
+<title>proc~secant</title>
+<g id="a_call~~graph~~CallGraph_node32"><a xlink:href="../proc/secant.html" xlink:title="secant">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="813.19,-713.27 759.19,-713.27 759.19,-689 813.19,-689 813.19,-713.27"/>
+<text xml:space="preserve" text-anchor="middle" x="786.19" y="-697.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">secant</text>
+</a>
+</g>
+</g>
+<!-- proc~anderson_bjorck&#45;&gt;proc~secant -->
+<g id="call~~graph~~CallGraph_edge6" class="edge">
+<title>proc~anderson_bjorck&#45;&gt;proc~secant</title>
+<path fill="none" stroke="#000000" d="M642.29,-714.91C680.33,-711.25 719.92,-707.43 747.76,-704.74"/>
+<polygon fill="#000000" stroke="#000000" points="747.8,-708.26 757.42,-703.81 747.13,-701.29 747.8,-708.26"/>
+</g>
+<!-- proc~solution -->
+<g id="call~~graph~~CallGraph_node33" class="node">
+<title>proc~solution</title>
+<g id="a_call~~graph~~CallGraph_node33"><a xlink:href="../proc/solution.html" xlink:title="root_solver%solution">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="847.08,-553.27 725.31,-553.27 725.31,-529 847.08,-529 847.08,-553.27"/>
+<text xml:space="preserve" text-anchor="middle" x="786.19" y="-537.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">root_solver%solution</text>
+</a>
+</g>
+</g>
+<!-- proc~anderson_bjorck&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge7" class="edge">
+<title>proc~anderson_bjorck&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M642.21,-726.25C656.78,-721.94 670.51,-715.23 681.81,-705.13 730.69,-661.48 672.77,-609.75 717.81,-562.13 718.3,-561.62 718.8,-561.12 719.31,-560.63"/>
+<polygon fill="#000000" stroke="#000000" points="721.39,-563.44 727.26,-554.63 717.17,-557.86 721.39,-563.44"/>
+</g>
+<!-- f -->
+<g id="call~~graph~~CallGraph_node38" class="node">
+<title>f</title>
+<polygon fill="#777777" stroke="#777777" points="813.19,-393.27 759.19,-393.27 759.19,-369 813.19,-369 813.19,-393.27"/>
+<text xml:space="preserve" text-anchor="middle" x="786.19" y="-377.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">f</text>
+</g>
+<!-- proc~anderson_bjorck&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge3" class="edge">
+<title>proc~anderson_bjorck&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M642.27,-727.4C657.02,-722.96 670.77,-715.92 681.81,-705.13 754.88,-633.75 679.71,-572.91 717.81,-478.13 729.39,-449.33 750.85,-420.66 766.44,-402.05"/>
+<polygon fill="#000000" stroke="#000000" points="768.92,-404.54 772.79,-394.67 763.61,-399.97 768.92,-404.54"/>
+</g>
+<!-- proc~anderson_bjorck_kroger -->
+<g id="call~~graph~~CallGraph_node3" class="node">
+<title>proc~anderson_bjorck_kroger</title>
+<g id="a_call~~graph~~CallGraph_node3"><a xlink:href="../proc/anderson_bjorck_kroger.html" xlink:title="anderson_bjorck_kroger_solver%anderson_bjorck_kroger">
+<polygon fill="#d9534f" stroke="#d9534f" points="681.81,-780.27 368.04,-780.27 368.04,-756 681.81,-756 681.81,-780.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-764.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">anderson_bjorck_kroger_solver%anderson_bjorck_kroger</text>
+</a>
+</g>
+</g>
+<!-- proc~bisect -->
+<g id="call~~graph~~CallGraph_node6" class="node">
+<title>proc~bisect</title>
+<g id="a_call~~graph~~CallGraph_node6"><a xlink:href="../proc/bisect.html" xlink:title="bisect">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="944.58,-471.27 890.58,-471.27 890.58,-447 944.58,-447 944.58,-471.27"/>
+<text xml:space="preserve" text-anchor="middle" x="917.58" y="-455.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bisect</text>
+</a>
+</g>
+</g>
+<!-- proc~anderson_bjorck_kroger&#45;&gt;proc~bisect -->
+<g id="call~~graph~~CallGraph_edge9" class="edge">
+<title>proc~anderson_bjorck_kroger&#45;&gt;proc~bisect</title>
+<path fill="none" stroke="#000000" d="M682.27,-762.89C754.05,-757.24 828.87,-745.68 854.58,-722.13 889.95,-689.74 908.38,-541.28 914.36,-482.85"/>
+<polygon fill="#000000" stroke="#000000" points="917.83,-483.33 915.33,-473.04 910.86,-482.64 917.83,-483.33"/>
+</g>
+<!-- proc~anderson_bjorck_kroger&#45;&gt;proc~choose_best -->
+<g id="call~~graph~~CallGraph_edge10" class="edge">
+<title>proc~anderson_bjorck_kroger&#45;&gt;proc~choose_best</title>
+<path fill="none" stroke="#000000" d="M667.29,-755.61C672.34,-753.13 677.21,-750.32 681.81,-747.13 709.6,-727.89 700.14,-708.95 717.81,-680.13 734.15,-653.49 754.92,-624.19 769.05,-604.84"/>
+<polygon fill="#000000" stroke="#000000" points="771.78,-607.04 774.88,-596.91 766.14,-602.89 771.78,-607.04"/>
+</g>
+<!-- proc~anderson_bjorck_kroger&#45;&gt;proc~converged -->
+<g id="call~~graph~~CallGraph_edge11" class="edge">
+<title>proc~anderson_bjorck_kroger&#45;&gt;proc~converged</title>
+<path fill="none" stroke="#000000" d="M671.49,-755.65C675.13,-753.11 678.59,-750.28 681.81,-747.13 754.88,-675.75 650.99,-597.4 717.81,-520.13 718.26,-519.61 718.72,-519.11 719.2,-518.61"/>
+<polygon fill="#000000" stroke="#000000" points="721.09,-521.58 726.65,-512.57 716.68,-516.15 721.09,-521.58"/>
+</g>
+<!-- proc~anderson_bjorck_kroger&#45;&gt;proc~secant -->
+<g id="call~~graph~~CallGraph_edge12" class="edge">
+<title>proc~anderson_bjorck_kroger&#45;&gt;proc~secant</title>
+<path fill="none" stroke="#000000" d="M650.69,-755.59C661.33,-753.24 671.83,-750.45 681.81,-747.13 699.18,-741.37 701.23,-734.89 717.81,-727.13 727.57,-722.57 738.37,-718.14 748.41,-714.27"/>
+<polygon fill="#000000" stroke="#000000" points="749.38,-717.64 757.51,-710.84 746.91,-711.09 749.38,-717.64"/>
+</g>
+<!-- proc~anderson_bjorck_kroger&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge13" class="edge">
+<title>proc~anderson_bjorck_kroger&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M671.34,-755.5C675.03,-753.01 678.53,-750.23 681.81,-747.13 742.74,-689.66 661.92,-624.53 717.81,-562.13 718.27,-561.62 718.74,-561.12 719.23,-560.63"/>
+<polygon fill="#000000" stroke="#000000" points="721.1,-563.61 726.77,-554.66 716.75,-558.13 721.1,-563.61"/>
+</g>
+<!-- proc~anderson_bjorck_kroger&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge8" class="edge">
+<title>proc~anderson_bjorck_kroger&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M671.92,-755.52C675.41,-753.01 678.72,-750.23 681.81,-747.13 724.44,-704.47 696,-534.36 717.81,-478.13 729.04,-449.19 750.56,-420.55 766.27,-401.98"/>
+<polygon fill="#000000" stroke="#000000" points="768.75,-404.47 772.66,-394.62 763.46,-399.88 768.75,-404.47"/>
+</g>
+<!-- proc~barycentric -->
+<g id="call~~graph~~CallGraph_node4" class="node">
+<title>proc~barycentric</title>
+<g id="a_call~~graph~~CallGraph_node4"><a xlink:href="../proc/barycentric.html" xlink:title="barycentric_solver%barycentric">
+<polygon fill="#d9534f" stroke="#d9534f" points="615.06,-570.27 434.79,-570.27 434.79,-546 615.06,-546 615.06,-570.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-554.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">barycentric_solver%barycentric</text>
+</a>
+</g>
+</g>
+<!-- proc~barycentric&#45;&gt;proc~choose_best -->
+<g id="call~~graph~~CallGraph_edge15" class="edge">
+<title>proc~barycentric&#45;&gt;proc~choose_best</title>
+<path fill="none" stroke="#000000" d="M615.51,-566.77C655.89,-570.67 702,-575.11 735.96,-578.39"/>
+<polygon fill="#000000" stroke="#000000" points="735.19,-581.83 745.48,-579.31 735.86,-574.86 735.19,-581.83"/>
+</g>
+<!-- proc~barycentric&#45;&gt;proc~converged -->
+<g id="call~~graph~~CallGraph_edge16" class="edge">
+<title>proc~barycentric&#45;&gt;proc~converged</title>
+<path fill="none" stroke="#000000" d="M615.54,-550.85C637.49,-547.76 660.73,-543.37 681.81,-537.13 698.78,-532.12 701.32,-526.56 717.81,-520.13 722.11,-518.46 726.61,-516.82 731.15,-515.24"/>
+<polygon fill="#000000" stroke="#000000" points="731.94,-518.67 740.31,-512.18 729.72,-512.03 731.94,-518.67"/>
+</g>
+<!-- proc~barycentric&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge17" class="edge">
+<title>proc~barycentric&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M615.51,-552.26C647.57,-550.16 683.25,-547.82 713.59,-545.83"/>
+<polygon fill="#000000" stroke="#000000" points="713.68,-549.33 723.43,-545.19 713.22,-542.35 713.68,-549.33"/>
+</g>
+<!-- proc~barycentric&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge14" class="edge">
+<title>proc~barycentric&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M615.24,-559.58C638.38,-556.48 662.26,-549.9 681.81,-537.13 707.53,-520.34 701.04,-503.87 717.81,-478.13 734.97,-451.8 755.74,-422.23 769.64,-402.73"/>
+<polygon fill="#000000" stroke="#000000" points="772.38,-404.93 775.35,-394.76 766.68,-400.85 772.38,-404.93"/>
+</g>
+<!-- proc~bdqrf -->
+<g id="call~~graph~~CallGraph_node5" class="node">
+<title>proc~bdqrf</title>
+<g id="a_call~~graph~~CallGraph_node5"><a xlink:href="../proc/bdqrf.html" xlink:title="bdqrf_solver%bdqrf">
+<polygon fill="#d9534f" stroke="#d9534f" points="582.81,-612.27 467.04,-612.27 467.04,-588 582.81,-588 582.81,-612.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-596.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bdqrf_solver%bdqrf</text>
+</a>
+</g>
+</g>
+<!-- proc~bdqrf&#45;&gt;proc~bisect -->
+<g id="call~~graph~~CallGraph_edge19" class="edge">
+<title>proc~bdqrf&#45;&gt;proc~bisect</title>
+<path fill="none" stroke="#000000" d="M583.27,-608.33C665.44,-618.84 811.54,-632.54 854.58,-604.13 895.69,-577 909.64,-516.39 914.3,-482.76"/>
+<polygon fill="#000000" stroke="#000000" points="917.73,-483.55 915.45,-473.2 910.78,-482.72 917.73,-483.55"/>
+</g>
+<!-- proc~bdqrf&#45;&gt;proc~choose_best -->
+<g id="call~~graph~~CallGraph_edge20" class="edge">
+<title>proc~bdqrf&#45;&gt;proc~choose_best</title>
+<path fill="none" stroke="#000000" d="M583.14,-596.38C628.77,-593.39 692.01,-589.24 735.53,-586.39"/>
+<polygon fill="#000000" stroke="#000000" points="735.71,-589.89 745.46,-585.74 735.25,-582.9 735.71,-589.89"/>
+</g>
+<!-- proc~bdqrf&#45;&gt;proc~converged -->
+<g id="call~~graph~~CallGraph_edge21" class="edge">
+<title>proc~bdqrf&#45;&gt;proc~converged</title>
+<path fill="none" stroke="#000000" d="M583.03,-603.95C614.48,-603.37 652.89,-598.02 681.81,-579.13 707.53,-562.34 693.59,-539.03 717.81,-520.13 719.14,-519.1 720.52,-518.11 721.94,-517.18"/>
+<polygon fill="#000000" stroke="#000000" points="723.49,-520.32 730.52,-512.4 720.08,-514.21 723.49,-520.32"/>
+</g>
+<!-- proc~bdqrf&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge22" class="edge">
+<title>proc~bdqrf&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M583.08,-596.66C612.96,-593.8 649.86,-588.58 681.81,-579.13 698.78,-574.12 701.32,-568.56 717.81,-562.13 722.11,-560.46 726.61,-558.82 731.15,-557.24"/>
+<polygon fill="#000000" stroke="#000000" points="731.94,-560.67 740.31,-554.18 729.72,-554.03 731.94,-560.67"/>
+</g>
+<!-- proc~bdqrf&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge18" class="edge">
+<title>proc~bdqrf&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M583.13,-606.14C615.38,-606.44 654.55,-601.23 681.81,-579.13 718.83,-549.13 696.03,-520.52 717.81,-478.13 732.02,-450.49 753.03,-421.58 767.8,-402.59"/>
+<polygon fill="#000000" stroke="#000000" points="770.49,-404.82 773.95,-394.81 765,-400.48 770.49,-404.82"/>
+</g>
+<!-- proc~bisection -->
+<g id="call~~graph~~CallGraph_node7" class="node">
+<title>proc~bisection</title>
+<g id="a_call~~graph~~CallGraph_node7"><a xlink:href="../proc/bisection.html" xlink:title="bisection_solver%bisection">
+<polygon fill="#d9534f" stroke="#d9534f" points="602.31,-654.27 447.54,-654.27 447.54,-630 602.31,-630 602.31,-654.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-638.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bisection_solver%bisection</text>
+</a>
+</g>
+</g>
+<!-- proc~bisection&#45;&gt;proc~bisect -->
+<g id="call~~graph~~CallGraph_edge24" class="edge">
+<title>proc~bisection&#45;&gt;proc~bisect</title>
+<path fill="none" stroke="#000000" d="M602.76,-647.85C687.19,-652.53 815.98,-654.4 854.58,-626.13 900.76,-592.32 912.57,-520.11 915.57,-482.7"/>
+<polygon fill="#000000" stroke="#000000" points="919.05,-483.16 916.2,-472.96 912.07,-482.72 919.05,-483.16"/>
+</g>
+<!-- proc~bisection&#45;&gt;proc~choose_best -->
+<g id="call~~graph~~CallGraph_edge25" class="edge">
+<title>proc~bisection&#45;&gt;proc~choose_best</title>
+<path fill="none" stroke="#000000" d="M602.67,-635.17C628.08,-631.98 656.37,-627.44 681.81,-621.13 703.38,-615.79 726.66,-607.47 745.67,-599.97"/>
+<polygon fill="#000000" stroke="#000000" points="746.94,-603.23 754.91,-596.25 744.33,-596.74 746.94,-603.23"/>
+</g>
+<!-- proc~bisection&#45;&gt;proc~converged -->
+<g id="call~~graph~~CallGraph_edge26" class="edge">
+<title>proc~bisection&#45;&gt;proc~converged</title>
+<path fill="none" stroke="#000000" d="M602.6,-647.6C630.17,-645.77 659.85,-638.93 681.81,-621.13 718.83,-591.13 683.44,-553.15 717.81,-520.13 718.56,-519.41 719.34,-518.71 720.14,-518.04"/>
+<polygon fill="#000000" stroke="#000000" points="721.92,-521.06 728.2,-512.54 717.97,-515.28 721.92,-521.06"/>
+</g>
+<!-- proc~bisection&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge27" class="edge">
+<title>proc~bisection&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M602.76,-644.95C629.58,-642.66 658.72,-636.21 681.81,-621.13 707.53,-604.34 693.59,-581.03 717.81,-562.13 719.14,-561.1 720.52,-560.11 721.94,-559.18"/>
+<polygon fill="#000000" stroke="#000000" points="723.49,-562.32 730.52,-554.4 720.08,-556.21 723.49,-562.32"/>
+</g>
+<!-- proc~bisection&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge23" class="edge">
+<title>proc~bisection&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M602.73,-648.75C630.64,-647.13 660.53,-640.14 681.81,-621.13 730.69,-577.48 690.67,-537.79 717.81,-478.13 730.61,-450 751.69,-421.37 766.87,-402.58"/>
+<polygon fill="#000000" stroke="#000000" points="769.57,-404.82 773.23,-394.87 764.17,-400.36 769.57,-404.82"/>
+</g>
+<!-- proc~blendtf -->
+<g id="call~~graph~~CallGraph_node8" class="node">
+<title>proc~blendtf</title>
+<g id="a_call~~graph~~CallGraph_node8"><a xlink:href="../proc/blendtf.html" xlink:title="blendtf_solver%blendtf">
+<polygon fill="#d9534f" stroke="#d9534f" points="591.81,-528.27 458.04,-528.27 458.04,-504 591.81,-504 591.81,-528.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-512.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">blendtf_solver%blendtf</text>
+</a>
+</g>
+</g>
+<!-- proc~blendtf&#45;&gt;proc~choose_best -->
+<g id="call~~graph~~CallGraph_edge29" class="edge">
+<title>proc~blendtf&#45;&gt;proc~choose_best</title>
+<path fill="none" stroke="#000000" d="M592.11,-518.15C620.49,-520.76 653.55,-526.16 681.81,-537.13 699.97,-544.19 700.31,-553.58 717.81,-562.13 723.66,-565 729.99,-567.57 736.35,-569.86"/>
+<polygon fill="#000000" stroke="#000000" points="734.96,-573.09 745.55,-572.96 737.19,-566.45 734.96,-573.09"/>
+</g>
+<!-- proc~blendtf&#45;&gt;proc~converged -->
+<g id="call~~graph~~CallGraph_edge30" class="edge">
+<title>proc~blendtf&#45;&gt;proc~converged</title>
+<path fill="none" stroke="#000000" d="M592.02,-511.8C626.83,-509.52 669.75,-506.7 706.29,-504.31"/>
+<polygon fill="#000000" stroke="#000000" points="706.15,-507.83 715.9,-503.68 705.7,-500.84 706.15,-507.83"/>
+</g>
+<!-- proc~blendtf&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge31" class="edge">
+<title>proc~blendtf&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M592.02,-522.51C629.3,-526.1 675.89,-530.6 713.98,-534.27"/>
+<polygon fill="#000000" stroke="#000000" points="713.19,-537.71 723.48,-535.18 713.86,-530.74 713.19,-537.71"/>
+</g>
+<!-- proc~blendtf&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge28" class="edge">
+<title>proc~blendtf&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M591.94,-517.24C620.92,-515.27 654.5,-509.5 681.81,-495.13 722.31,-473.84 754.89,-430.02 772.03,-403.34"/>
+<polygon fill="#000000" stroke="#000000" points="774.9,-405.34 777.21,-395 768.96,-401.64 774.9,-405.34"/>
+</g>
+<!-- proc~brent -->
+<g id="call~~graph~~CallGraph_node9" class="node">
+<title>proc~brent</title>
+<g id="a_call~~graph~~CallGraph_node9"><a xlink:href="../proc/brent.html" xlink:title="brent_solver%brent">
+<polygon fill="#d9534f" stroke="#d9534f" points="582.06,-66.27 467.79,-66.27 467.79,-42 582.06,-42 582.06,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">brent_solver%brent</text>
+</a>
+</g>
+</g>
+<!-- proc~brent&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge32" class="edge">
+<title>proc~brent&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M582.3,-46.18C615.71,-44.83 656.36,-49.61 681.81,-75.13 768.23,-161.79 646.38,-248.76 717.81,-348.13 725.26,-358.5 736.88,-365.77 748.39,-370.79"/>
+<polygon fill="#000000" stroke="#000000" points="746.8,-373.92 757.39,-374.25 749.31,-367.39 746.8,-373.92"/>
+</g>
+<!-- proc~brenth -->
+<g id="call~~graph~~CallGraph_node10" class="node">
+<title>proc~brenth</title>
+<g id="a_call~~graph~~CallGraph_node10"><a xlink:href="../proc/brenth.html" xlink:title="brenth_solver%brenth">
+<polygon fill="#d9534f" stroke="#d9534f" points="588.81,-192.27 461.04,-192.27 461.04,-168 588.81,-168 588.81,-192.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-176.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">brenth_solver%brenth</text>
+</a>
+</g>
+</g>
+<!-- proc~brenth&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge33" class="edge">
+<title>proc~brenth&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M588.98,-173.06C620.47,-173.05 657.03,-178.86 681.81,-201.13 731.83,-246.1 675.63,-295.74 717.81,-348.13 725.67,-357.9 737.15,-364.99 748.41,-370.03"/>
+<polygon fill="#000000" stroke="#000000" points="747.02,-373.24 757.6,-373.7 749.61,-366.74 747.02,-373.24"/>
+</g>
+<!-- proc~brentq -->
+<g id="call~~graph~~CallGraph_node11" class="node">
+<title>proc~brentq</title>
+<g id="a_call~~graph~~CallGraph_node11"><a xlink:href="../proc/brentq.html" xlink:title="brentq_solver%brentq">
+<polygon fill="#d9534f" stroke="#d9534f" points="588.81,-150.27 461.04,-150.27 461.04,-126 588.81,-126 588.81,-150.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-134.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">brentq_solver%brentq</text>
+</a>
+</g>
+</g>
+<!-- proc~brentq&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge34" class="edge">
+<title>proc~brentq&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M589.07,-130.54C620.78,-130.33 657.52,-136.13 681.81,-159.13 743.89,-217.94 665.94,-280.16 717.81,-348.13 725.42,-358.1 736.83,-365.24 748.11,-370.26"/>
+<polygon fill="#000000" stroke="#000000" points="746.76,-373.5 757.34,-373.91 749.32,-366.98 746.76,-373.5"/>
+</g>
+<!-- proc~chandrupatla -->
+<g id="call~~graph~~CallGraph_node12" class="node">
+<title>proc~chandrupatla</title>
+<g id="a_call~~graph~~CallGraph_node12"><a xlink:href="../proc/chandrupatla.html" xlink:title="chandrupatla_solver%chandrupatla">
+<polygon fill="#d9534f" stroke="#d9534f" points="625.56,-360.27 424.29,-360.27 424.29,-336 625.56,-336 625.56,-360.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-344.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">chandrupatla_solver%chandrupatla</text>
+</a>
+</g>
+</g>
+<!-- proc~chandrupatla&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge36" class="edge">
+<title>proc~chandrupatla&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M625.92,-344.03C646.43,-347.71 666.42,-355.21 681.81,-369.13 732.98,-415.42 670.71,-469.72 717.81,-520.13 718.29,-520.65 718.79,-521.16 719.3,-521.65"/>
+<polygon fill="#000000" stroke="#000000" points="717.14,-524.41 727.22,-527.68 721.38,-518.84 717.14,-524.41"/>
+</g>
+<!-- proc~chandrupatla&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge35" class="edge">
+<title>proc~chandrupatla&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M625.05,-360.75C667.96,-366.21 715.59,-372.28 747.67,-376.36"/>
+<polygon fill="#000000" stroke="#000000" points="746.88,-379.79 757.24,-377.58 747.76,-372.84 746.88,-379.79"/>
+</g>
+<!-- proc~get_fa_fb -->
+<g id="call~~graph~~CallGraph_node15" class="node">
+<title>proc~get_fa_fb</title>
+<g id="a_call~~graph~~CallGraph_node15"><a xlink:href="../proc/get_fa_fb.html" xlink:title="root_solver%get_fa_fb">
+<polygon fill="#d9534f" stroke="#d9534f" points="850.45,-915.27 721.93,-915.27 721.93,-891 850.45,-891 850.45,-915.27"/>
+<text xml:space="preserve" text-anchor="middle" x="786.19" y="-899.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">root_solver%get_fa_fb</text>
+</a>
+</g>
+</g>
+<!-- proc~illinois -->
+<g id="call~~graph~~CallGraph_node16" class="node">
+<title>proc~illinois</title>
+<g id="a_call~~graph~~CallGraph_node16"><a xlink:href="../proc/illinois.html" xlink:title="illinois_solver%illinois">
+<polygon fill="#d9534f" stroke="#d9534f" points="588.06,-276.27 461.79,-276.27 461.79,-252 588.06,-252 588.06,-276.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-260.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">illinois_solver%illinois</text>
+</a>
+</g>
+</g>
+<!-- proc~illinois&#45;&gt;proc~choose_best -->
+<g id="call~~graph~~CallGraph_edge38" class="edge">
+<title>proc~illinois&#45;&gt;proc~choose_best</title>
+<path fill="none" stroke="#000000" d="M588.47,-255.98C620.6,-255.46 657.92,-261.14 681.81,-285.13 769.39,-373.12 637.93,-467.1 717.81,-562.13 722.74,-568 729.27,-572.25 736.34,-575.33"/>
+<polygon fill="#000000" stroke="#000000" points="734.92,-578.54 745.52,-578.54 737.24,-571.93 734.92,-578.54"/>
+</g>
+<!-- proc~illinois&#45;&gt;proc~converged -->
+<g id="call~~graph~~CallGraph_edge39" class="edge">
+<title>proc~illinois&#45;&gt;proc~converged</title>
+<path fill="none" stroke="#000000" d="M588.45,-257.67C619.8,-257.81 656.4,-263.59 681.81,-285.13 723.31,-320.31 694.01,-353.21 717.81,-402.13 731.41,-430.08 752.53,-458.94 767.49,-477.83"/>
+<polygon fill="#000000" stroke="#000000" points="764.73,-479.99 773.74,-485.57 770.18,-475.59 764.73,-479.99"/>
+</g>
+<!-- proc~regula_falsi_step -->
+<g id="call~~graph~~CallGraph_node27" class="node">
+<title>proc~regula_falsi_step</title>
+<g id="a_call~~graph~~CallGraph_node27"><a xlink:href="../proc/regula_falsi_step.html" xlink:title="regula_falsi_step">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="836.2,-339.27 736.18,-339.27 736.18,-315 836.2,-315 836.2,-339.27"/>
+<text xml:space="preserve" text-anchor="middle" x="786.19" y="-323.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">regula_falsi_step</text>
+</a>
+</g>
+</g>
+<!-- proc~illinois&#45;&gt;proc~regula_falsi_step -->
+<g id="call~~graph~~CallGraph_edge40" class="edge">
+<title>proc~illinois&#45;&gt;proc~regula_falsi_step</title>
+<path fill="none" stroke="#000000" d="M588.46,-268.93C617.22,-272.05 651.59,-277.1 681.81,-285.13 704.87,-291.27 729.68,-301.22 749.21,-309.9"/>
+<polygon fill="#000000" stroke="#000000" points="747.54,-312.99 758.1,-313.94 750.44,-306.62 747.54,-312.99"/>
+</g>
+<!-- proc~illinois&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge41" class="edge">
+<title>proc~illinois&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M588.25,-256.2C620.32,-255.74 657.65,-261.41 681.81,-285.13 757.2,-359.17 648.91,-440.03 717.81,-520.13 718.17,-520.55 718.54,-520.96 718.91,-521.36"/>
+<polygon fill="#000000" stroke="#000000" points="716.69,-524.07 726.64,-527.71 721.13,-518.66 716.69,-524.07"/>
+</g>
+<!-- proc~illinois&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge37" class="edge">
+<title>proc~illinois&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M588.54,-260.13C618.98,-261.12 654.74,-266.9 681.81,-285.13 708.56,-303.15 694.29,-326.07 717.81,-348.13 726.57,-356.36 737.77,-362.94 748.51,-367.99"/>
+<polygon fill="#000000" stroke="#000000" points="747.04,-371.17 757.6,-371.94 749.82,-364.75 747.04,-371.17"/>
+</g>
+<!-- proc~initialize_root_solver -->
+<g id="call~~graph~~CallGraph_node17" class="node">
+<title>proc~initialize_root_solver</title>
+<g id="a_call~~graph~~CallGraph_node17"><a xlink:href="../proc/initialize_root_solver.html" xlink:title="root_solver%initialize_root_solver">
+<polygon fill="#d9534f" stroke="#d9534f" points="618.81,-915.27 431.04,-915.27 431.04,-891 618.81,-891 618.81,-915.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-899.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">root_solver%initialize_root_solver</text>
+</a>
+</g>
+</g>
+<!-- proc~itp -->
+<g id="call~~graph~~CallGraph_node18" class="node">
+<title>proc~itp</title>
+<g id="a_call~~graph~~CallGraph_node18"><a xlink:href="../proc/itp.html" xlink:title="itp_solver%itp">
+<polygon fill="#d9534f" stroke="#d9534f" points="567.81,-486.27 482.04,-486.27 482.04,-462 567.81,-462 567.81,-486.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-470.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">itp_solver%itp</text>
+</a>
+</g>
+</g>
+<!-- proc~itp&#45;&gt;proc~bisect -->
+<g id="call~~graph~~CallGraph_edge43" class="edge">
+<title>proc~itp&#45;&gt;proc~bisect</title>
+<path fill="none" stroke="#000000" d="M568.1,-472.52C644.73,-469.57 805.62,-463.4 878.85,-460.58"/>
+<polygon fill="#000000" stroke="#000000" points="878.86,-464.09 888.72,-460.2 878.59,-457.09 878.86,-464.09"/>
+</g>
+<!-- proc~itp&#45;&gt;proc~choose_best -->
+<g id="call~~graph~~CallGraph_edge44" class="edge">
+<title>proc~itp&#45;&gt;proc~choose_best</title>
+<path fill="none" stroke="#000000" d="M568.01,-469.91C601.68,-468.7 648.59,-472.12 681.81,-495.13 709.6,-514.38 691.74,-540.62 717.81,-562.13 723.27,-566.64 729.69,-570.18 736.37,-572.96"/>
+<polygon fill="#000000" stroke="#000000" points="734.95,-576.17 745.54,-576.23 737.3,-569.58 734.95,-576.17"/>
+</g>
+<!-- proc~itp&#45;&gt;proc~converged -->
+<g id="call~~graph~~CallGraph_edge45" class="edge">
+<title>proc~itp&#45;&gt;proc~converged</title>
+<path fill="none" stroke="#000000" d="M568.16,-478.21C605.4,-481.8 660.64,-487.12 706.07,-491.51"/>
+<polygon fill="#000000" stroke="#000000" points="705.6,-494.98 715.89,-492.45 706.27,-488.01 705.6,-494.98"/>
+</g>
+<!-- proc~itp&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge46" class="edge">
+<title>proc~itp&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M568.28,-474.5C600.41,-476.03 645.15,-480.9 681.81,-495.13 699.97,-502.19 700.31,-511.58 717.81,-520.13 721.06,-521.72 724.45,-523.22 727.92,-524.63"/>
+<polygon fill="#000000" stroke="#000000" points="726.43,-527.81 737.02,-528.07 728.9,-521.27 726.43,-527.81"/>
+</g>
+<!-- proc~itp&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge42" class="edge">
+<title>proc~itp&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M568.29,-473.78C600.42,-472.26 645.16,-467.4 681.81,-453.13 712.78,-441.08 743.41,-417.97 763.19,-401.18"/>
+<polygon fill="#000000" stroke="#000000" points="765.34,-403.94 770.59,-394.74 760.74,-398.66 765.34,-403.94"/>
+</g>
+<!-- proc~itp_optional_inputs -->
+<g id="call~~graph~~CallGraph_node19" class="node">
+<title>proc~itp_optional_inputs</title>
+<g id="a_call~~graph~~CallGraph_node19"><a xlink:href="../proc/itp_optional_inputs.html" xlink:title="itp_solver%itp_optional_inputs">
+<polygon fill="#d9534f" stroke="#d9534f" points="172.02,-977.27 0,-977.27 0,-953 172.02,-953 172.02,-977.27"/>
+<text xml:space="preserve" text-anchor="middle" x="86.01" y="-961.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">itp_solver%itp_optional_inputs</text>
+</a>
+</g>
+</g>
+<!-- proc~lowercase -->
+<g id="call~~graph~~CallGraph_node20" class="node">
+<title>proc~lowercase</title>
+<g id="a_call~~graph~~CallGraph_node20"><a xlink:href="../proc/lowercase.html" xlink:title="lowercase">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="818.58,-957.27 753.81,-957.27 753.81,-933 818.58,-933 818.58,-957.27"/>
+<text xml:space="preserve" text-anchor="middle" x="786.19" y="-941.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">lowercase</text>
+</a>
+</g>
+</g>
+<!-- proc~modab -->
+<g id="call~~graph~~CallGraph_node21" class="node">
+<title>proc~modab</title>
+<g id="a_call~~graph~~CallGraph_node21"><a xlink:href="../proc/modab.html" xlink:title="modab_solver%ModAB">
+<polygon fill="#d9534f" stroke="#d9534f" points="591.81,-318.27 458.04,-318.27 458.04,-294 591.81,-294 591.81,-318.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-302.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">modab_solver%ModAB</text>
+</a>
+</g>
+</g>
+<!-- proc~modab&#45;&gt;proc~converged -->
+<g id="call~~graph~~CallGraph_edge48" class="edge">
+<title>proc~modab&#45;&gt;proc~converged</title>
+<path fill="none" stroke="#000000" d="M592.2,-301.41C622.08,-302.5 656.3,-308.59 681.81,-327.13 711.72,-348.88 699.2,-370.18 717.81,-402.13 733.54,-429.14 754.43,-458.38 768.75,-477.61"/>
+<polygon fill="#000000" stroke="#000000" points="765.87,-479.6 774.68,-485.49 771.46,-475.39 765.87,-479.6"/>
+</g>
+<!-- proc~modab&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge49" class="edge">
+<title>proc~modab&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M592.23,-298.5C623.22,-298.68 658.36,-304.84 681.81,-327.13 745.05,-387.26 659.85,-454.91 717.81,-520.13 718.27,-520.65 718.74,-521.15 719.22,-521.64"/>
+<polygon fill="#000000" stroke="#000000" points="716.74,-524.14 726.74,-527.63 721.09,-518.66 716.74,-524.14"/>
+</g>
+<!-- proc~modab&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge47" class="edge">
+<title>proc~modab&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M592.1,-309.27C620.33,-312.08 653.27,-317.33 681.81,-327.13 699.33,-333.15 701.48,-339.39 717.81,-348.13 727.7,-353.43 738.55,-358.9 748.61,-363.82"/>
+<polygon fill="#000000" stroke="#000000" points="746.84,-366.85 757.37,-368.06 749.9,-360.55 746.84,-366.85"/>
+</g>
+<!-- proc~muller -->
+<g id="call~~graph~~CallGraph_node22" class="node">
+<title>proc~muller</title>
+<g id="a_call~~graph~~CallGraph_node22"><a xlink:href="../proc/muller.html" xlink:title="muller_solver%muller">
+<polygon fill="#d9534f" stroke="#d9534f" points="588.81,-444.27 461.04,-444.27 461.04,-420 588.81,-420 588.81,-444.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-428.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">muller_solver%muller</text>
+</a>
+</g>
+</g>
+<!-- proc~muller&#45;&gt;proc~bisect -->
+<g id="call~~graph~~CallGraph_edge51" class="edge">
+<title>proc~muller&#45;&gt;proc~bisect</title>
+<path fill="none" stroke="#000000" d="M589.12,-436.5C671.22,-442.18 811.94,-451.9 878.96,-456.54"/>
+<polygon fill="#000000" stroke="#000000" points="878.48,-460.01 888.7,-457.21 878.96,-453.03 878.48,-460.01"/>
+</g>
+<!-- proc~muller&#45;&gt;proc~choose_best -->
+<g id="call~~graph~~CallGraph_edge52" class="edge">
+<title>proc~muller&#45;&gt;proc~choose_best</title>
+<path fill="none" stroke="#000000" d="M589.04,-425.89C620.17,-426.18 656.39,-432.03 681.81,-453.13 721.06,-485.72 681.43,-526.37 717.81,-562.13 723.15,-567.39 729.79,-571.33 736.79,-574.29"/>
+<polygon fill="#000000" stroke="#000000" points="735.19,-577.43 745.78,-577.45 737.51,-570.83 735.19,-577.43"/>
+</g>
+<!-- proc~muller&#45;&gt;proc~converged -->
+<g id="call~~graph~~CallGraph_edge53" class="edge">
+<title>proc~muller&#45;&gt;proc~converged</title>
+<path fill="none" stroke="#000000" d="M588.96,-436.51C617.67,-439.55 651.86,-444.64 681.81,-453.13 706.16,-460.04 732.19,-471.65 752.04,-481.47"/>
+<polygon fill="#000000" stroke="#000000" points="750.24,-484.49 760.74,-485.88 753.4,-478.24 750.24,-484.49"/>
+</g>
+<!-- proc~muller&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge54" class="edge">
+<title>proc~muller&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M589.12,-427.84C619.54,-428.79 655.1,-434.63 681.81,-453.13 709.6,-472.38 691.74,-498.62 717.81,-520.13 718.93,-521.06 720.08,-521.94 721.27,-522.78"/>
+<polygon fill="#000000" stroke="#000000" points="719.28,-525.67 729.67,-527.74 722.85,-519.64 719.28,-525.67"/>
+</g>
+<!-- proc~muller&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge50" class="edge">
+<title>proc~muller&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M589.24,-425.77C617.71,-422.35 651.62,-417.51 681.81,-411.13 704.13,-406.42 728.66,-399.38 748.23,-393.31"/>
+<polygon fill="#000000" stroke="#000000" points="749.2,-396.67 757.68,-390.32 747.09,-390 749.2,-396.67"/>
+</g>
+<!-- proc~parabolic -->
+<g id="call~~graph~~CallGraph_node23" class="node">
+<title>proc~parabolic</title>
+<g id="a_call~~graph~~CallGraph_node23"><a xlink:href="../proc/parabolic.html" xlink:title="parabolic">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="817.08,-185.27 755.31,-185.27 755.31,-161 817.08,-161 817.08,-185.27"/>
+<text xml:space="preserve" text-anchor="middle" x="786.19" y="-169.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">parabolic</text>
+</a>
+</g>
+</g>
+<!-- proc~parabolic&#45;&gt;proc~bisect -->
+<g id="call~~graph~~CallGraph_edge55" class="edge">
+<title>proc~parabolic&#45;&gt;proc~bisect</title>
+<path fill="none" stroke="#000000" d="M801.63,-185.52C816.87,-199.34 840.59,-223.07 854.58,-248.13 889.57,-310.85 906.61,-395.31 913.19,-435.71"/>
+<polygon fill="#000000" stroke="#000000" points="909.72,-436.14 914.71,-445.48 916.63,-435.06 909.72,-436.14"/>
+</g>
+<!-- proc~pegasus -->
+<g id="call~~graph~~CallGraph_node24" class="node">
+<title>proc~pegasus</title>
+<g id="a_call~~graph~~CallGraph_node24"><a xlink:href="../proc/pegasus.html" xlink:title="pegasus_solver%pegasus">
+<polygon fill="#d9534f" stroke="#d9534f" points="598.56,-696.27 451.29,-696.27 451.29,-672 598.56,-672 598.56,-696.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-680.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pegasus_solver%pegasus</text>
+</a>
+</g>
+</g>
+<!-- proc~pegasus&#45;&gt;proc~choose_best -->
+<g id="call~~graph~~CallGraph_edge57" class="edge">
+<title>proc~pegasus&#45;&gt;proc~choose_best</title>
+<path fill="none" stroke="#000000" d="M599,-682.19C625.85,-679.46 655.99,-673.94 681.81,-663.13 714.67,-649.39 746.1,-622.42 765.5,-603.62"/>
+<polygon fill="#000000" stroke="#000000" points="767.84,-606.23 772.46,-596.7 762.9,-601.27 767.84,-606.23"/>
+</g>
+<!-- proc~pegasus&#45;&gt;proc~converged -->
+<g id="call~~graph~~CallGraph_edge58" class="edge">
+<title>proc~pegasus&#45;&gt;proc~converged</title>
+<path fill="none" stroke="#000000" d="M598.74,-690.94C627.77,-689.78 659.51,-683.05 681.81,-663.13 730.69,-619.48 672.77,-567.75 717.81,-520.13 718.3,-519.62 718.8,-519.12 719.31,-518.63"/>
+<polygon fill="#000000" stroke="#000000" points="721.39,-521.44 727.26,-512.63 717.17,-515.86 721.39,-521.44"/>
+</g>
+<!-- proc~pegasus&#45;&gt;proc~secant -->
+<g id="call~~graph~~CallGraph_edge59" class="edge">
+<title>proc~pegasus&#45;&gt;proc~secant</title>
+<path fill="none" stroke="#000000" d="M598.84,-688.92C647.29,-692.09 708.92,-696.13 747.73,-698.68"/>
+<polygon fill="#000000" stroke="#000000" points="747.28,-702.16 757.49,-699.32 747.74,-695.17 747.28,-702.16"/>
+</g>
+<!-- proc~pegasus&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge60" class="edge">
+<title>proc~pegasus&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M599.01,-689.82C627.57,-688.35 658.9,-681.71 681.81,-663.13 718.83,-633.13 683.44,-595.15 717.81,-562.13 718.56,-561.41 719.34,-560.71 720.14,-560.04"/>
+<polygon fill="#000000" stroke="#000000" points="721.92,-563.06 728.2,-554.54 717.97,-557.28 721.92,-563.06"/>
+</g>
+<!-- proc~pegasus&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge56" class="edge">
+<title>proc~pegasus&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M598.88,-691.55C628.11,-690.52 659.96,-683.75 681.81,-663.13 742.74,-605.66 685.22,-555.3 717.81,-478.13 729.89,-449.53 751.26,-420.83 766.69,-402.15"/>
+<polygon fill="#000000" stroke="#000000" points="769.17,-404.64 772.96,-394.75 763.83,-400.12 769.17,-404.64"/>
+</g>
+<!-- proc~rbp -->
+<g id="call~~graph~~CallGraph_node25" class="node">
+<title>proc~rbp</title>
+<g id="a_call~~graph~~CallGraph_node25"><a xlink:href="../proc/rbp.html" xlink:title="rbp_solver%rbp">
+<polygon fill="#d9534f" stroke="#d9534f" points="572.31,-24.27 477.54,-24.27 477.54,0 572.31,0 572.31,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">rbp_solver%rbp</text>
+</a>
+</g>
+</g>
+<!-- proc~rbp&#45;&gt;proc~bisect -->
+<g id="call~~graph~~CallGraph_edge62" class="edge">
+<title>proc~rbp&#45;&gt;proc~bisect</title>
+<path fill="none" stroke="#000000" d="M572.69,-12.77C604.41,-14.55 646.78,-19.61 681.81,-33.13 768.79,-66.72 803.21,-74.32 854.58,-152.13 885.68,-199.25 907.12,-371.93 914.11,-435.47"/>
+<polygon fill="#000000" stroke="#000000" points="910.6,-435.58 915.15,-445.14 917.56,-434.83 910.6,-435.58"/>
+</g>
+<!-- proc~rbp&#45;&gt;proc~converged -->
+<g id="call~~graph~~CallGraph_edge63" class="edge">
+<title>proc~rbp&#45;&gt;proc~converged</title>
+<path fill="none" stroke="#000000" d="M572.57,-4.51C607.65,-1.66 654.23,-4.53 681.81,-33.13 738.99,-92.45 689.39,-324.8 717.81,-402.13 728.46,-431.11 749.89,-459.56 765.74,-478.07"/>
+<polygon fill="#000000" stroke="#000000" points="762.98,-480.23 772.21,-485.43 768.23,-475.61 762.98,-480.23"/>
+</g>
+<!-- proc~rbp&#45;&gt;proc~parabolic -->
+<g id="call~~graph~~CallGraph_edge64" class="edge">
+<title>proc~rbp&#45;&gt;proc~parabolic</title>
+<path fill="none" stroke="#000000" d="M572.67,-9.17C605.37,-9.21 648.91,-13.67 681.81,-33.13 728.56,-60.8 760.64,-118.67 775.6,-150.66"/>
+<polygon fill="#000000" stroke="#000000" points="772.25,-151.75 779.55,-159.43 778.63,-148.87 772.25,-151.75"/>
+</g>
+<!-- proc~rbp&#45;&gt;proc~regula_falsi_step -->
+<g id="call~~graph~~CallGraph_edge65" class="edge">
+<title>proc~rbp&#45;&gt;proc~regula_falsi_step</title>
+<path fill="none" stroke="#000000" d="M572.69,-5.41C607.13,-3.23 652.83,-6.55 681.81,-33.13 735.84,-82.7 693.05,-125.12 717.81,-194.13 732.42,-234.85 756.67,-279.09 771.75,-304.9"/>
+<polygon fill="#000000" stroke="#000000" points="768.72,-306.64 776.83,-313.46 774.74,-303.08 768.72,-306.64"/>
+</g>
+<!-- proc~rbp&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge66" class="edge">
+<title>proc~rbp&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M572.76,-4.33C607.94,-1.38 654.57,-4.21 681.81,-33.13 756.2,-112.14 650.32,-435.16 717.81,-520.13 718.05,-520.44 718.3,-520.74 718.55,-521.04"/>
+<polygon fill="#000000" stroke="#000000" points="715.99,-523.44 725.78,-527.5 720.66,-518.23 715.99,-523.44"/>
+</g>
+<!-- proc~rbp&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge61" class="edge">
+<title>proc~rbp&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M572.8,-4.61C607.76,-1.87 654.09,-4.86 681.81,-33.13 731.13,-83.45 677.18,-290.57 717.81,-348.13 725.17,-358.56 736.77,-365.85 748.29,-370.86"/>
+<polygon fill="#000000" stroke="#000000" points="746.71,-374 757.3,-374.31 749.21,-367.47 746.71,-374"/>
+</g>
+<!-- proc~regula_falsi -->
+<g id="call~~graph~~CallGraph_node26" class="node">
+<title>proc~regula_falsi</title>
+<g id="a_call~~graph~~CallGraph_node26"><a xlink:href="../proc/regula_falsi.html" xlink:title="regula_falsi_solver%regula_falsi">
+<polygon fill="#d9534f" stroke="#d9534f" points="615.06,-402.27 434.79,-402.27 434.79,-378 615.06,-378 615.06,-402.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-386.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">regula_falsi_solver%regula_falsi</text>
+</a>
+</g>
+</g>
+<!-- proc~regula_falsi&#45;&gt;proc~choose_best -->
+<g id="call~~graph~~CallGraph_edge68" class="edge">
+<title>proc~regula_falsi&#45;&gt;proc~choose_best</title>
+<path fill="none" stroke="#000000" d="M615.38,-384.47C639.45,-387.33 663.79,-394.83 681.81,-411.13 732.98,-457.42 670.71,-511.72 717.81,-562.13 722.98,-567.67 729.58,-571.76 736.62,-574.77"/>
+<polygon fill="#000000" stroke="#000000" points="735.12,-577.95 745.71,-577.96 737.44,-571.35 735.12,-577.95"/>
+</g>
+<!-- proc~regula_falsi&#45;&gt;proc~converged -->
+<g id="call~~graph~~CallGraph_edge69" class="edge">
+<title>proc~regula_falsi&#45;&gt;proc~converged</title>
+<path fill="none" stroke="#000000" d="M615.32,-393.35C637.73,-396.51 661.23,-401.96 681.81,-411.13 716.5,-426.61 748.48,-457.47 767.42,-478.22"/>
+<polygon fill="#000000" stroke="#000000" points="764.68,-480.4 773.93,-485.55 769.91,-475.75 764.68,-480.4"/>
+</g>
+<!-- proc~regula_falsi&#45;&gt;proc~regula_falsi_step -->
+<g id="call~~graph~~CallGraph_edge70" class="edge">
+<title>proc~regula_falsi&#45;&gt;proc~regula_falsi_step</title>
+<path fill="none" stroke="#000000" d="M615.31,-382.02C637.27,-378.96 660.57,-374.78 681.81,-369.13 704.87,-363 729.68,-353.05 749.21,-344.37"/>
+<polygon fill="#000000" stroke="#000000" points="750.44,-347.65 758.1,-340.33 747.54,-341.28 750.44,-347.65"/>
+</g>
+<!-- proc~regula_falsi&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge71" class="edge">
+<title>proc~regula_falsi&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M615.32,-385.57C639.12,-388.51 663.32,-395.79 681.81,-411.13 721.06,-443.72 681.43,-484.37 717.81,-520.13 718.56,-520.87 719.33,-521.58 720.12,-522.26"/>
+<polygon fill="#000000" stroke="#000000" points="717.91,-524.99 728.13,-527.81 721.9,-519.24 717.91,-524.99"/>
+</g>
+<!-- proc~regula_falsi&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge67" class="edge">
+<title>proc~regula_falsi&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M615.51,-387.03C660.69,-385.46 713.05,-383.64 747.53,-382.44"/>
+<polygon fill="#000000" stroke="#000000" points="747.55,-385.94 757.42,-382.1 747.3,-378.95 747.55,-385.94"/>
+</g>
+<!-- proc~regula_falsi_step&#45;&gt;proc~bisect -->
+<g id="call~~graph~~CallGraph_edge72" class="edge">
+<title>proc~regula_falsi_step&#45;&gt;proc~bisect</title>
+<path fill="none" stroke="#000000" d="M822.02,-339.72C833.24,-344.89 845.19,-351.68 854.58,-360.13 878.44,-381.64 896.51,-414.43 906.82,-436.31"/>
+<polygon fill="#000000" stroke="#000000" points="903.56,-437.59 910.87,-445.26 909.94,-434.71 903.56,-437.59"/>
+</g>
+<!-- proc~ridders -->
+<g id="call~~graph~~CallGraph_node28" class="node">
+<title>proc~ridders</title>
+<g id="a_call~~graph~~CallGraph_node28"><a xlink:href="../proc/ridders.html" xlink:title="ridders_solver%ridders">
+<polygon fill="#d9534f" stroke="#d9534f" points="591.81,-234.27 458.04,-234.27 458.04,-210 591.81,-210 591.81,-234.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-218.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ridders_solver%ridders</text>
+</a>
+</g>
+</g>
+<!-- proc~ridders&#45;&gt;proc~bisect -->
+<g id="call~~graph~~CallGraph_edge74" class="edge">
+<title>proc~ridders&#45;&gt;proc~bisect</title>
+<path fill="none" stroke="#000000" d="M592.15,-220.78C665.87,-222.94 783.92,-237.93 854.58,-306.13 891.33,-341.61 906.96,-401.85 913.07,-435.18"/>
+<polygon fill="#000000" stroke="#000000" points="909.61,-435.74 914.71,-445.03 916.52,-434.59 909.61,-435.74"/>
+</g>
+<!-- proc~ridders&#45;&gt;proc~converged -->
+<g id="call~~graph~~CallGraph_edge75" class="edge">
+<title>proc~ridders&#45;&gt;proc~converged</title>
+<path fill="none" stroke="#000000" d="M592.26,-214.9C623.06,-215.22 658.04,-221.38 681.81,-243.13 735.27,-292.05 688.6,-335.83 717.81,-402.13 730.33,-430.55 751.61,-459.29 766.91,-478.02"/>
+<polygon fill="#000000" stroke="#000000" points="764.02,-480.02 773.11,-485.45 769.39,-475.53 764.02,-480.02"/>
+</g>
+<!-- proc~ridders&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge76" class="edge">
+<title>proc~ridders&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M591.98,-213.95C623.29,-213.89 658.79,-220.01 681.81,-243.13 769.39,-331.12 637.93,-425.1 717.81,-520.13 718.15,-520.55 718.51,-520.95 718.87,-521.34"/>
+<polygon fill="#000000" stroke="#000000" points="716.35,-523.8 726.26,-527.57 720.87,-518.45 716.35,-523.8"/>
+</g>
+<!-- proc~ridders&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge73" class="edge">
+<title>proc~ridders&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M592.05,-216.06C622.43,-216.74 657.11,-222.87 681.81,-243.13 719.95,-274.43 685.17,-311.14 717.81,-348.13 725.97,-357.39 737.32,-364.31 748.38,-369.36"/>
+<polygon fill="#000000" stroke="#000000" points="746.8,-372.5 757.38,-373.07 749.47,-366.03 746.8,-372.5"/>
+</g>
+<!-- proc~root_name_to_method -->
+<g id="call~~graph~~CallGraph_node29" class="node">
+<title>proc~root_name_to_method</title>
+<g id="a_call~~graph~~CallGraph_node29"><a xlink:href="../proc/root_name_to_method.html" xlink:title="root_name_to_method">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="590.31,-957.27 459.54,-957.27 459.54,-933 590.31,-933 590.31,-957.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-941.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">root_name_to_method</text>
+</a>
+</g>
+</g>
+<!-- proc~root_name_to_method&#45;&gt;proc~lowercase -->
+<g id="call~~graph~~CallGraph_edge77" class="edge">
+<title>proc~root_name_to_method&#45;&gt;proc~lowercase</title>
+<path fill="none" stroke="#000000" d="M590.68,-945.13C638.02,-945.13 700.9,-945.13 742.18,-945.13"/>
+<polygon fill="#000000" stroke="#000000" points="741.96,-948.64 751.96,-945.14 741.96,-941.64 741.96,-948.64"/>
+</g>
+<!-- proc~root_scalar_by_name&#45;&gt;interface~root_scalar -->
+<g id="call~~graph~~CallGraph_edge78" class="edge">
+<title>proc~root_scalar_by_name&#45;&gt;interface~root_scalar</title>
+<path fill="none" stroke="#000000" d="M207.68,-943.48C183.02,-941.2 155.08,-937.81 132.31,-934.29"/>
+<polygon fill="#000000" stroke="#000000" points="133.17,-930.88 122.74,-932.74 132.05,-937.79 133.17,-930.88"/>
+</g>
+<!-- proc~root_scalar_by_name&#45;&gt;proc~root_name_to_method -->
+<g id="call~~graph~~CallGraph_edge79" class="edge">
+<title>proc~root_scalar_by_name&#45;&gt;proc~root_name_to_method</title>
+<path fill="none" stroke="#000000" d="M332.25,-944.38C367.09,-944.51 411.03,-944.69 448.05,-944.83"/>
+<polygon fill="#000000" stroke="#000000" points="447.77,-948.33 457.78,-944.87 447.8,-941.33 447.77,-948.33"/>
+</g>
+<!-- proc~root_scalar_by_type&#45;&gt;proc~initialize_root_solver -->
+<g id="call~~graph~~CallGraph_edge80" class="edge">
+<title>proc~root_scalar_by_type&#45;&gt;proc~initialize_root_solver</title>
+<path fill="none" stroke="#000000" d="M328.73,-902.36C355.61,-902.47 388.44,-902.6 419.45,-902.72"/>
+<polygon fill="#000000" stroke="#000000" points="419.25,-906.22 429.26,-902.76 419.28,-899.22 419.25,-906.22"/>
+</g>
+<!-- proc~solve -->
+<g id="call~~graph~~CallGraph_node34" class="node">
+<title>proc~solve</title>
+<g id="a_call~~graph~~CallGraph_node34"><a xlink:href="../proc/solve.html" xlink:title="root_solver%solve">
+<polygon fill="#d9534f" stroke="#d9534f" points="578.68,-873.27 471.16,-873.27 471.16,-849 578.68,-849 578.68,-873.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-857.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">root_solver%solve</text>
+</a>
+</g>
+</g>
+<!-- proc~root_scalar_by_type&#45;&gt;proc~solve -->
+<g id="call~~graph~~CallGraph_edge81" class="edge">
+<title>proc~root_scalar_by_type&#45;&gt;proc~solve</title>
+<path fill="none" stroke="#000000" d="M328.61,-889.58C341.55,-886.95 355.24,-884.31 368.04,-882.13 397.97,-877.04 431.31,-872.41 459.44,-868.8"/>
+<polygon fill="#000000" stroke="#000000" points="459.77,-872.29 469.25,-867.56 458.89,-865.34 459.77,-872.29"/>
+</g>
+<!-- proc~secant&#45;&gt;proc~bisect -->
+<g id="call~~graph~~CallGraph_edge82" class="edge">
+<title>proc~secant&#45;&gt;proc~bisect</title>
+<path fill="none" stroke="#000000" d="M813.43,-696.85C827.42,-693.27 843.91,-686.79 854.58,-675.13 904.92,-620.12 914.65,-526.85 916.35,-483.12"/>
+<polygon fill="#000000" stroke="#000000" points="919.85,-483.3 916.61,-473.21 912.85,-483.11 919.85,-483.3"/>
+</g>
+<!-- proc~solve&#45;&gt;interface~root_scalar -->
+<g id="call~~graph~~CallGraph_edge84" class="edge">
+<title>proc~solve&#45;&gt;interface~root_scalar</title>
+<path fill="none" stroke="#000000" d="M470.81,-860.14C407.58,-859.96 299.07,-862.81 208.02,-881.13 179.98,-886.78 149.57,-897.36 126.24,-906.48"/>
+<polygon fill="#000000" stroke="#000000" points="125.13,-903.16 117.14,-910.12 127.72,-909.66 125.13,-903.16"/>
+</g>
+<!-- proc~solve&#45;&gt;proc~get_fa_fb -->
+<g id="call~~graph~~CallGraph_edge85" class="edge">
+<title>proc~solve&#45;&gt;proc~get_fa_fb</title>
+<path fill="none" stroke="#000000" d="M579.09,-867.41C609.28,-871.19 647.75,-876.39 681.81,-882.13 692.71,-883.97 704.22,-886.11 715.45,-888.31"/>
+<polygon fill="#000000" stroke="#000000" points="714.57,-891.7 725.06,-890.22 715.94,-884.84 714.57,-891.7"/>
+</g>
+<!-- proc~solve&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge86" class="edge">
+<title>proc~solve&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M578.85,-865.51C613.06,-865.25 655.88,-858.58 681.81,-831.13 764.63,-743.44 640.02,-654.32 717.81,-562.13 718.16,-561.73 718.51,-561.32 718.87,-560.93"/>
+<polygon fill="#000000" stroke="#000000" points="720.87,-563.82 726.27,-554.71 716.36,-558.47 720.87,-563.82"/>
+</g>
+<!-- find_root -->
+<g id="call~~graph~~CallGraph_node39" class="node">
+<title>find_root</title>
+<polygon fill="#777777" stroke="#777777" points="815.2,-873.27 757.18,-873.27 757.18,-849 815.2,-849 815.2,-873.27"/>
+<text xml:space="preserve" text-anchor="middle" x="786.19" y="-857.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">find_root</text>
+</g>
+<!-- proc~solve&#45;&gt;find_root -->
+<g id="call~~graph~~CallGraph_edge83" class="edge">
+<title>proc~solve&#45;&gt;find_root</title>
+<path fill="none" stroke="#000000" d="M579.02,-861.13C628.42,-861.13 700.91,-861.13 745.48,-861.13"/>
+<polygon fill="#000000" stroke="#000000" points="745.48,-864.64 755.48,-861.14 745.48,-857.64 745.48,-864.64"/>
+</g>
+<!-- proc~swap -->
+<g id="call~~graph~~CallGraph_node35" class="node">
+<title>proc~swap</title>
+<g id="a_call~~graph~~CallGraph_node35"><a xlink:href="../proc/swap.html" xlink:title="swap">
+<polygon fill="#d9534f" stroke="#d9534f" points="813.19,-831.27 759.19,-831.27 759.19,-807 813.19,-807 813.19,-831.27"/>
+<text xml:space="preserve" text-anchor="middle" x="786.19" y="-815.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">swap</text>
+</a>
+</g>
+</g>
+<!-- proc~toms748 -->
+<g id="call~~graph~~CallGraph_node36" class="node">
+<title>proc~toms748</title>
+<g id="a_call~~graph~~CallGraph_node36"><a xlink:href="../proc/toms748.html" xlink:title="toms748_solver%toms748">
+<polygon fill="#d9534f" stroke="#d9534f" points="600.81,-108.27 449.04,-108.27 449.04,-84 600.81,-84 600.81,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-92.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">toms748_solver%toms748</text>
+</a>
+</g>
+</g>
+<!-- proc~toms748&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge87" class="edge">
+<title>proc~toms748&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M601.26,-88.4C629.99,-89.6 660.84,-96.59 681.81,-117.13 756.04,-189.84 656.18,-264.48 717.81,-348.13 725.38,-358.41 737.03,-365.66 748.53,-370.69"/>
+<polygon fill="#000000" stroke="#000000" points="746.92,-373.82 757.51,-374.16 749.44,-367.29 746.92,-373.82"/>
+</g>
+<!-- proc~zhang -->
+<g id="call~~graph~~CallGraph_node37" class="node">
+<title>proc~zhang</title>
+<g id="a_call~~graph~~CallGraph_node37"><a xlink:href="../proc/zhang.html" xlink:title="zhang_solver%zhang">
+<polygon fill="#d9534f" stroke="#d9534f" points="586.56,-822.27 463.29,-822.27 463.29,-798 586.56,-798 586.56,-822.27"/>
+<text xml:space="preserve" text-anchor="middle" x="524.92" y="-806.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zhang_solver%zhang</text>
+</a>
+</g>
+</g>
+<!-- proc~zhang&#45;&gt;proc~bisect -->
+<g id="call~~graph~~CallGraph_edge89" class="edge">
+<title>proc~zhang&#45;&gt;proc~bisect</title>
+<path fill="none" stroke="#000000" d="M586.91,-807.91C671.37,-803.5 817.77,-790.68 854.58,-754.13 893.14,-715.85 909.94,-545.57 914.91,-482.63"/>
+<polygon fill="#000000" stroke="#000000" points="918.37,-483.28 915.63,-473.05 911.39,-482.76 918.37,-483.28"/>
+</g>
+<!-- proc~zhang&#45;&gt;proc~choose_best -->
+<g id="call~~graph~~CallGraph_edge90" class="edge">
+<title>proc~zhang&#45;&gt;proc~choose_best</title>
+<path fill="none" stroke="#000000" d="M586.74,-816.39C618.37,-816.37 655.76,-810.76 681.81,-789.13 721.06,-756.55 695.02,-725.78 717.81,-680.13 731.69,-652.33 752.76,-623.44 767.64,-604.51"/>
+<polygon fill="#000000" stroke="#000000" points="770.33,-606.75 773.84,-596.75 764.86,-602.38 770.33,-606.75"/>
+</g>
+<!-- proc~zhang&#45;&gt;proc~converged -->
+<g id="call~~graph~~CallGraph_edge91" class="edge">
+<title>proc~zhang&#45;&gt;proc~converged</title>
+<path fill="none" stroke="#000000" d="M586.88,-818.22C619.35,-818.94 657.49,-813.48 681.81,-789.13 767.07,-703.81 640.02,-612.32 717.81,-520.13 718.16,-519.73 718.51,-519.32 718.87,-518.93"/>
+<polygon fill="#000000" stroke="#000000" points="720.87,-521.82 726.27,-512.71 716.36,-516.47 720.87,-521.82"/>
+</g>
+<!-- proc~zhang&#45;&gt;proc~secant -->
+<g id="call~~graph~~CallGraph_edge92" class="edge">
+<title>proc~zhang&#45;&gt;proc~secant</title>
+<path fill="none" stroke="#000000" d="M586.95,-809.88C616.66,-807.79 652.26,-802.32 681.81,-789.13 700.12,-780.97 739.75,-744.8 764.27,-721.45"/>
+<polygon fill="#000000" stroke="#000000" points="766.67,-724 771.47,-714.55 761.83,-718.94 766.67,-724"/>
+</g>
+<!-- proc~zhang&#45;&gt;proc~solution -->
+<g id="call~~graph~~CallGraph_edge93" class="edge">
+<title>proc~zhang&#45;&gt;proc~solution</title>
+<path fill="none" stroke="#000000" d="M587.04,-818C619.35,-818.6 657.29,-813.08 681.81,-789.13 754.88,-717.75 650.99,-639.4 717.81,-562.13 718.26,-561.61 718.72,-561.11 719.2,-560.61"/>
+<polygon fill="#000000" stroke="#000000" points="721.09,-563.58 726.65,-554.57 716.68,-558.15 721.09,-563.58"/>
+</g>
+<!-- proc~zhang&#45;&gt;proc~swap -->
+<g id="call~~graph~~CallGraph_edge94" class="edge">
+<title>proc~zhang&#45;&gt;proc~swap</title>
+<path fill="none" stroke="#000000" d="M587.04,-812.26C636.74,-813.98 705.31,-816.36 747.37,-817.82"/>
+<polygon fill="#000000" stroke="#000000" points="747.13,-821.32 757.24,-818.16 747.37,-814.32 747.13,-821.32"/>
+</g>
+<!-- proc~zhang&#45;&gt;f -->
+<g id="call~~graph~~CallGraph_edge88" class="edge">
+<title>proc~zhang&#45;&gt;f</title>
+<path fill="none" stroke="#000000" d="M587.05,-818.39C619.57,-819.16 657.71,-813.69 681.81,-789.13 730.54,-739.48 693.22,-543.22 717.81,-478.13 728.72,-449.25 750.11,-420.79 765.87,-402.25"/>
+<polygon fill="#000000" stroke="#000000" points="768.36,-404.71 772.31,-394.88 763.09,-400.11 768.36,-404.71"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var pancallgraphCallGraph = svgPanZoom('#callgraphCallGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              roots-fortran
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

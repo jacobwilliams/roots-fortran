@@ -1,0 +1,625 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="Root solvers for modern Fortran">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>All Types &ndash; roots-fortran
+</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">roots-fortran </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../sourcefile/root_module.f90.html">Source File</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12" id='text'>
+			 <h1>Derived Types</h1>
+			 <table class="table table-striped nostretched">
+			 <thead>
+			 <tr><th>Type</th><th>Location</th><th>Extends</th><th>Description</th></tr>
+			 </thead><tbody>
+			   <tr>
+                 <td><a href='../type/anderson_bjorck_kroger_solver.html'>anderson_bjorck_kroger_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>modified anderson-bjorck-king root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/anderson_bjorck_solver.html'>anderson_bjorck_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>anderson bjorck root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/barycentric_solver.html'>barycentric_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>barycentric root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/bdqrf_solver.html'>bdqrf_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>bdqrf root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/bisection_solver.html'>bisection_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>Classic bisection root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/blendtf_solver.html'>blendtf_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>blendtf root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/brent_solver.html'>brent_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>Classic brent (zeroin) root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/brenth_solver.html'>brenth_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>brenth root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/brentq_solver.html'>brentq_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>brentq root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/chandrupatla_solver.html'>chandrupatla_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>chandrupatla root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/illinois_solver.html'>illinois_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>Illinois (modified Regula Falsi) root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/itp_solver.html'>itp_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>ITP root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/modab_solver.html'>modab_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>ModAB root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/muller_solver.html'>muller_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>muller root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/pegasus_solver.html'>pegasus_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>pegasus root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/rbp_solver.html'>rbp_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>RBP root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/regula_falsi_solver.html'>regula_falsi_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>Classic Regula Falsi root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/ridders_solver.html'>ridders_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>ridders root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/root_method.html'>root_method</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>None</td>
+                 <td><p>a type to define enums for the different methods</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td>None</td>
+                 <td><p>abstract class for the root solver methods</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/toms748_solver.html'>toms748_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>TOMS748 root solver</p></td>
+               </tr>
+			   <tr>
+                 <td><a href='../type/zhang_solver.html'>zhang_solver</a></td>
+                 <td><a href='../module/root_module.html'>root_module</a></td>
+                 <td><a href='../type/root_solver.html'>root_solver</a></td>
+                 <td><p>zhang root solver</p></td>
+               </tr>
+			 </tbody></table>
+             <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: type~~graph~~TypeGraph Pages: 1 -->
+<svg id="typegraphTypeGraph" width="291pt" height="872pt"
+ viewBox="0.00 0.00 291.00 872.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="type~~graph~~TypeGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 868.27)">
+<title>type~~graph~~TypeGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-868.27 286.54,-868.27 286.54,4 -4,4"/>
+<!-- type~anderson_bjorck_kroger_solver -->
+<g id="type~~graph~~TypeGraph_node1" class="node">
+<title>type~anderson_bjorck_kroger_solver</title>
+<g id="a_type~~graph~~TypeGraph_node1"><a xlink:href="../type/anderson_bjorck_kroger_solver.html" xlink:title="anderson_bjorck_kroger_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="282.54,-822.27 106.02,-822.27 106.02,-798 282.54,-798 282.54,-822.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-806.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">anderson_bjorck_kroger_solver</text>
+</a>
+</g>
+</g>
+<!-- type~root_solver -->
+<g id="type~~graph~~TypeGraph_node20" class="node">
+<title>type~root_solver</title>
+<g id="a_type~~graph~~TypeGraph_node20"><a xlink:href="../type/root_solver.html" xlink:title="root_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="70.02,-423.27 0,-423.27 0,-399 70.02,-399 70.02,-423.27"/>
+<text xml:space="preserve" text-anchor="middle" x="35.01" y="-407.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">root_solver</text>
+</a>
+</g>
+</g>
+<!-- type~anderson_bjorck_kroger_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge1" class="edge">
+<title>type~anderson_bjorck_kroger_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M116.46,-797.62C112.65,-795.22 109.13,-792.41 106.02,-789.13 57.07,-737.52 41.1,-509.77 37.12,-435"/>
+<polygon fill="#000000" stroke="#000000" points="40.62,-434.95 36.63,-425.14 33.63,-435.3 40.62,-434.95"/>
+</g>
+<!-- type~anderson_bjorck_solver -->
+<g id="type~~graph~~TypeGraph_node2" class="node">
+<title>type~anderson_bjorck_solver</title>
+<g id="a_type~~graph~~TypeGraph_node2"><a xlink:href="../type/anderson_bjorck_solver.html" xlink:title="anderson_bjorck_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="262.67,-780.27 125.89,-780.27 125.89,-756 262.67,-756 262.67,-780.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-764.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">anderson_bjorck_solver</text>
+</a>
+</g>
+</g>
+<!-- type~anderson_bjorck_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge2" class="edge">
+<title>type~anderson_bjorck_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M125.67,-760.28C118.34,-757.11 111.55,-752.84 106.02,-747.13 62.38,-702.13 43.18,-504.13 37.73,-435.03"/>
+<polygon fill="#000000" stroke="#000000" points="41.23,-434.91 36.98,-425.2 34.25,-435.44 41.23,-434.91"/>
+</g>
+<!-- type~barycentric_solver -->
+<g id="type~~graph~~TypeGraph_node3" class="node">
+<title>type~barycentric_solver</title>
+<g id="a_type~~graph~~TypeGraph_node3"><a xlink:href="../type/barycentric_solver.html" xlink:title="barycentric_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="249.16,-738.27 139.4,-738.27 139.4,-714 249.16,-714 249.16,-738.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-722.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">barycentric_solver</text>
+</a>
+</g>
+</g>
+<!-- type~barycentric_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge3" class="edge">
+<title>type~barycentric_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M139.2,-722.64C126.94,-719.45 114.93,-714.07 106.02,-705.13 67.62,-666.65 45.52,-497.83 38.48,-434.9"/>
+<polygon fill="#000000" stroke="#000000" points="41.97,-434.54 37.41,-424.98 35.01,-435.3 41.97,-434.54"/>
+</g>
+<!-- type~bdqrf_solver -->
+<g id="type~~graph~~TypeGraph_node4" class="node">
+<title>type~bdqrf_solver</title>
+<g id="a_type~~graph~~TypeGraph_node4"><a xlink:href="../type/bdqrf_solver.html" xlink:title="bdqrf_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="233.04,-696.27 155.52,-696.27 155.52,-672 233.04,-672 233.04,-696.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-680.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bdqrf_solver</text>
+</a>
+</g>
+</g>
+<!-- type~bdqrf_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge4" class="edge">
+<title>type~bdqrf_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M155.2,-683.43C138.16,-681.18 119.02,-675.69 106.02,-663.13 41.57,-600.89 34.88,-484.88 35.2,-434.97"/>
+<polygon fill="#000000" stroke="#000000" points="38.7,-435.1 35.38,-425.03 31.7,-434.97 38.7,-435.1"/>
+</g>
+<!-- type~bisection_solver -->
+<g id="type~~graph~~TypeGraph_node5" class="node">
+<title>type~bisection_solver</title>
+<g id="a_type~~graph~~TypeGraph_node5"><a xlink:href="../type/bisection_solver.html" xlink:title="bisection_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="242.79,-654.27 145.77,-654.27 145.77,-630 242.79,-630 242.79,-654.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-638.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bisection_solver</text>
+</a>
+</g>
+</g>
+<!-- type~bisection_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge5" class="edge">
+<title>type~bisection_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M145.64,-639.45C131.44,-636.5 116.81,-631.04 106.02,-621.13 51.9,-571.47 39.57,-478.9 36.79,-435.18"/>
+<polygon fill="#000000" stroke="#000000" points="40.29,-435.08 36.3,-425.27 33.3,-435.43 40.29,-435.08"/>
+</g>
+<!-- type~blendtf_solver -->
+<g id="type~~graph~~TypeGraph_node6" class="node">
+<title>type~blendtf_solver</title>
+<g id="a_type~~graph~~TypeGraph_node6"><a xlink:href="../type/blendtf_solver.html" xlink:title="blendtf_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="237.54,-612.27 151.02,-612.27 151.02,-588 237.54,-588 237.54,-612.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-596.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">blendtf_solver</text>
+</a>
+</g>
+</g>
+<!-- type~blendtf_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge6" class="edge">
+<title>type~blendtf_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M150.56,-597.84C135.06,-595.09 118.35,-589.65 106.02,-579.13 61.74,-541.37 44.93,-470.99 38.99,-434.47"/>
+<polygon fill="#000000" stroke="#000000" points="42.51,-434.36 37.59,-424.97 35.59,-435.38 42.51,-434.36"/>
+</g>
+<!-- type~brent_solver -->
+<g id="type~~graph~~TypeGraph_node7" class="node">
+<title>type~brent_solver</title>
+<g id="a_type~~graph~~TypeGraph_node7"><a xlink:href="../type/brent_solver.html" xlink:title="brent_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="232.66,-570.27 155.9,-570.27 155.9,-546 232.66,-546 232.66,-570.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-554.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">brent_solver</text>
+</a>
+</g>
+</g>
+<!-- type~brent_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge7" class="edge">
+<title>type~brent_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M155.57,-555.84C139.01,-553.22 120.16,-547.88 106.02,-537.13 71.85,-511.17 52.04,-463.44 42.69,-434.77"/>
+<polygon fill="#000000" stroke="#000000" points="46.04,-433.74 39.75,-425.21 39.34,-435.8 46.04,-433.74"/>
+</g>
+<!-- type~brenth_solver -->
+<g id="type~~graph~~TypeGraph_node8" class="node">
+<title>type~brenth_solver</title>
+<g id="a_type~~graph~~TypeGraph_node8"><a xlink:href="../type/brenth_solver.html" xlink:title="brenth_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="236.04,-528.27 152.52,-528.27 152.52,-504 236.04,-504 236.04,-528.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-512.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">brenth_solver</text>
+</a>
+</g>
+</g>
+<!-- type~brenth_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge8" class="edge">
+<title>type~brenth_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M152.08,-511.76C136.77,-508.76 119.78,-503.69 106.02,-495.13 81.26,-479.75 61.01,-452.59 48.77,-433.33"/>
+<polygon fill="#000000" stroke="#000000" points="51.8,-431.57 43.61,-424.85 45.83,-435.21 51.8,-431.57"/>
+</g>
+<!-- type~brentq_solver -->
+<g id="type~~graph~~TypeGraph_node9" class="node">
+<title>type~brentq_solver</title>
+<g id="a_type~~graph~~TypeGraph_node9"><a xlink:href="../type/brentq_solver.html" xlink:title="brentq_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="236.04,-486.27 152.52,-486.27 152.52,-462 236.04,-462 236.04,-486.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-470.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">brentq_solver</text>
+</a>
+</g>
+</g>
+<!-- type~brentq_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge9" class="edge">
+<title>type~brentq_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M152.07,-466.91C137.24,-463.62 120.59,-459.09 106.02,-453.13 91.01,-447 75.43,-437.95 62.79,-429.83"/>
+<polygon fill="#000000" stroke="#000000" points="64.89,-427.02 54.62,-424.42 61.03,-432.86 64.89,-427.02"/>
+</g>
+<!-- type~chandrupatla_solver -->
+<g id="type~~graph~~TypeGraph_node10" class="node">
+<title>type~chandrupatla_solver</title>
+<g id="a_type~~graph~~TypeGraph_node10"><a xlink:href="../type/chandrupatla_solver.html" xlink:title="chandrupatla_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="254.41,-444.27 134.15,-444.27 134.15,-420 254.41,-420 254.41,-444.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-428.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">chandrupatla_solver</text>
+</a>
+</g>
+</g>
+<!-- type~chandrupatla_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge10" class="edge">
+<title>type~chandrupatla_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M133.82,-424.2C116.6,-421.9 98.08,-419.42 81.83,-417.25"/>
+<polygon fill="#000000" stroke="#000000" points="82.33,-413.79 71.95,-415.93 81.4,-420.73 82.33,-413.79"/>
+</g>
+<!-- type~illinois_solver -->
+<g id="type~~graph~~TypeGraph_node11" class="node">
+<title>type~illinois_solver</title>
+<g id="a_type~~graph~~TypeGraph_node11"><a xlink:href="../type/illinois_solver.html" xlink:title="illinois_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="235.66,-402.27 152.9,-402.27 152.9,-378 235.66,-378 235.66,-402.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-386.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">illinois_solver</text>
+</a>
+</g>
+</g>
+<!-- type~illinois_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge11" class="edge">
+<title>type~illinois_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M152.78,-395.54C131.08,-398.44 104.27,-402.02 81.81,-405.02"/>
+<polygon fill="#000000" stroke="#000000" points="81.46,-401.53 72.01,-406.33 82.39,-408.47 81.46,-401.53"/>
+</g>
+<!-- type~itp_solver -->
+<g id="type~~graph~~TypeGraph_node12" class="node">
+<title>type~itp_solver</title>
+<g id="a_type~~graph~~TypeGraph_node12"><a xlink:href="../type/itp_solver.html" xlink:title="itp_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="225.54,-360.27 163.02,-360.27 163.02,-336 225.54,-336 225.54,-360.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-344.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">itp_solver</text>
+</a>
+</g>
+</g>
+<!-- type~itp_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge12" class="edge">
+<title>type~itp_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M162.69,-353.13C145.61,-356.5 124.19,-361.7 106.02,-369.13 91.01,-375.27 75.43,-384.32 62.79,-392.44"/>
+<polygon fill="#000000" stroke="#000000" points="61.03,-389.41 54.62,-397.85 64.89,-395.25 61.03,-389.41"/>
+</g>
+<!-- type~modab_solver -->
+<g id="type~~graph~~TypeGraph_node13" class="node">
+<title>type~modab_solver</title>
+<g id="a_type~~graph~~TypeGraph_node13"><a xlink:href="../type/modab_solver.html" xlink:title="modab_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="237.54,-318.27 151.02,-318.27 151.02,-294 237.54,-294 237.54,-318.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-302.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">modab_solver</text>
+</a>
+</g>
+</g>
+<!-- type~modab_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge13" class="edge">
+<title>type~modab_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M150.75,-310.77C135.79,-313.81 119.39,-318.83 106.02,-327.13 81.26,-342.52 61.01,-369.68 48.77,-388.94"/>
+<polygon fill="#000000" stroke="#000000" points="45.83,-387.06 43.61,-397.42 51.8,-390.7 45.83,-387.06"/>
+</g>
+<!-- type~muller_solver -->
+<g id="type~~graph~~TypeGraph_node14" class="node">
+<title>type~muller_solver</title>
+<g id="a_type~~graph~~TypeGraph_node14"><a xlink:href="../type/muller_solver.html" xlink:title="muller_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="236.04,-276.27 152.52,-276.27 152.52,-252 236.04,-252 236.04,-276.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-260.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">muller_solver</text>
+</a>
+</g>
+</g>
+<!-- type~muller_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge14" class="edge">
+<title>type~muller_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M152.06,-267.02C136.39,-269.82 119.17,-275.14 106.02,-285.13 71.85,-311.1 52.04,-358.83 42.69,-387.5"/>
+<polygon fill="#000000" stroke="#000000" points="39.34,-386.47 39.75,-397.06 46.04,-388.53 39.34,-386.47"/>
+</g>
+<!-- type~pegasus_solver -->
+<g id="type~~graph~~TypeGraph_node15" class="node">
+<title>type~pegasus_solver</title>
+<g id="a_type~~graph~~TypeGraph_node15"><a xlink:href="../type/pegasus_solver.html" xlink:title="pegasus_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="240.91,-234.27 147.65,-234.27 147.65,-210 240.91,-210 240.91,-234.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-218.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">pegasus_solver</text>
+</a>
+</g>
+</g>
+<!-- type~pegasus_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge15" class="edge">
+<title>type~pegasus_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M147.42,-225.03C132.83,-227.94 117.52,-233.33 106.02,-243.13 61.74,-280.9 44.93,-351.28 38.99,-387.8"/>
+<polygon fill="#000000" stroke="#000000" points="35.59,-386.89 37.59,-397.3 42.51,-387.91 35.59,-386.89"/>
+</g>
+<!-- type~rbp_solver -->
+<g id="type~~graph~~TypeGraph_node16" class="node">
+<title>type~rbp_solver</title>
+<g id="a_type~~graph~~TypeGraph_node16"><a xlink:href="../type/rbp_solver.html" xlink:title="rbp_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="227.79,-192.27 160.77,-192.27 160.77,-168 227.79,-168 227.79,-192.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-176.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">rbp_solver</text>
+</a>
+</g>
+</g>
+<!-- type~rbp_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge16" class="edge">
+<title>type~rbp_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M160.67,-180.52C142.53,-182.4 120.71,-187.65 106.02,-201.13 51.9,-250.8 39.57,-343.37 36.79,-387.09"/>
+<polygon fill="#000000" stroke="#000000" points="33.3,-386.84 36.3,-397 40.29,-387.19 33.3,-386.84"/>
+</g>
+<!-- type~regula_falsi_solver -->
+<g id="type~~graph~~TypeGraph_node17" class="node">
+<title>type~regula_falsi_solver</title>
+<g id="a_type~~graph~~TypeGraph_node17"><a xlink:href="../type/regula_falsi_solver.html" xlink:title="regula_falsi_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="249.16,-150.27 139.4,-150.27 139.4,-126 249.16,-126 249.16,-150.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-134.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">regula_falsi_solver</text>
+</a>
+</g>
+</g>
+<!-- type~regula_falsi_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge17" class="edge">
+<title>type~regula_falsi_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M138.97,-141.99C126.87,-145.18 114.99,-150.48 106.02,-159.13 41.57,-221.38 34.88,-337.39 35.2,-387.3"/>
+<polygon fill="#000000" stroke="#000000" points="31.7,-387.3 35.38,-397.24 38.7,-387.17 31.7,-387.3"/>
+</g>
+<!-- type~ridders_solver -->
+<g id="type~~graph~~TypeGraph_node18" class="node">
+<title>type~ridders_solver</title>
+<g id="a_type~~graph~~TypeGraph_node18"><a xlink:href="../type/ridders_solver.html" xlink:title="ridders_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="237.54,-108.27 151.02,-108.27 151.02,-84 237.54,-84 237.54,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-92.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ridders_solver</text>
+</a>
+</g>
+</g>
+<!-- type~ridders_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge18" class="edge">
+<title>type~ridders_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M150.53,-97.27C134.65,-99.83 117.69,-105.44 106.02,-117.14 67.62,-155.62 45.52,-324.44 38.48,-387.37"/>
+<polygon fill="#000000" stroke="#000000" points="35.01,-386.97 37.41,-397.29 41.97,-387.73 35.01,-386.97"/>
+</g>
+<!-- type~root_method -->
+<g id="type~~graph~~TypeGraph_node19" class="node">
+<title>type~root_method</title>
+<g id="a_type~~graph~~TypeGraph_node19"><a xlink:href="../type/root_method.html" xlink:title="root_method">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="233.79,-864.27 154.77,-864.27 154.77,-840 233.79,-840 233.79,-864.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-848.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">root_method</text>
+</a>
+</g>
+</g>
+<!-- type~toms748_solver -->
+<g id="type~~graph~~TypeGraph_node21" class="node">
+<title>type~toms748_solver</title>
+<g id="a_type~~graph~~TypeGraph_node21"><a xlink:href="../type/toms748_solver.html" xlink:title="toms748_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="242.04,-66.27 146.52,-66.27 146.52,-42 242.04,-42 242.04,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">toms748_solver</text>
+</a>
+</g>
+</g>
+<!-- type~toms748_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge19" class="edge">
+<title>type~toms748_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M146.29,-55.82C131.62,-58.64 116.54,-64.28 106.02,-75.14 62.38,-120.14 43.18,-318.14 37.73,-387.24"/>
+<polygon fill="#000000" stroke="#000000" points="34.25,-386.83 36.98,-397.07 41.23,-387.36 34.25,-386.83"/>
+</g>
+<!-- type~zhang_solver -->
+<g id="type~~graph~~TypeGraph_node22" class="node">
+<title>type~zhang_solver</title>
+<g id="a_type~~graph~~TypeGraph_node22"><a xlink:href="../type/zhang_solver.html" xlink:title="zhang_solver">
+<polygon fill="#5cb85c" stroke="#5cb85c" points="234.91,-24.27 153.65,-24.27 153.65,0 234.91,0 234.91,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="194.28" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">zhang_solver</text>
+</a>
+</g>
+</g>
+<!-- type~zhang_solver&#45;&gt;type~root_solver -->
+<g id="type~~graph~~TypeGraph_edge20" class="edge">
+<title>type~zhang_solver&#45;&gt;type~root_solver</title>
+<path fill="none" stroke="#000000" d="M153.36,-12.51C136.56,-14.77 118.14,-20.36 106.02,-33.13 57.07,-84.75 41.1,-312.5 37.12,-387.27"/>
+<polygon fill="#000000" stroke="#000000" points="33.63,-386.97 36.63,-397.13 40.62,-387.32 33.63,-386.97"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#TypeGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="TypeGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="184pt" height="32pt"
+ viewBox="0.00 0.00 184.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 179.88,-28.27 179.88,4 -4,4"/>
+<!-- Type -->
+<g id="node1" class="node">
+<title>Type</title>
+<polygon fill="#5cb85c" stroke="#5cb85c" points="54,-24.27 0,-24.27 0,0 54,0 54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node2" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="175.88,-24.27 72.12,-24.27 72.12,0 175.88,0 175.88,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="124" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a derived type to the parent type which it
+extends. Dashed arrows point from a derived type to the other
+types it contains as a components, with a label listing the name(s) of
+said component(s).
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              roots-fortran
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>
