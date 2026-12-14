@@ -681,7 +681,7 @@
     d     = b-a
     e     = d
 
-    do i=1,me%maxiter
+    do i=1,me%maxiter+1
 
         if (abs(fc)<abs(fb)) then
             a=b
@@ -695,6 +695,10 @@
         tol1 = 2.0_wp*eps*abs(b)+0.5_wp*me%rtol
         xm = 0.5_wp*(c-b)
         if (abs(xm)<=tol1) exit
+        if (i > me%maxiter) then
+            iflag = -2  ! max iterations reached
+            exit
+        end if
 
         ! see if a bisection is forced
         if ((abs(e)>=tol1) .and. (abs(fa)>abs(fb))) then
@@ -748,7 +752,6 @@
             e=d
         end if
 
-        if (i==me%maxiter) iflag = -2  ! max iterations reached
 
     end do
 
@@ -1397,7 +1400,7 @@
     fpre = fax
     fcur = fbx
 
-    do i = 1, me%maxiter
+    do i = 1, me%maxiter+1
 
         if (fpre*fcur < 0.0_wp) then
             xblk = xpre
@@ -1417,6 +1420,10 @@
         delta = (me%atol + me%rtol*abs(xcur))/2.0_wp
         sbis = (xblk - xcur)/2.0_wp
         if (abs(fcur) <= me%ftol .or. abs(sbis) < delta) exit ! converged
+        if (i > me%maxiter) then
+            iflag = -2 ! max iterations reached
+            exit
+        end if
 
         if (abs(spre) > delta .and. abs(fcur) < abs(fpre)) then
             if (xpre == xblk) then
@@ -1459,7 +1466,6 @@
 
         fcur = me%f(xcur)
         if (abs(fcur) <= me%ftol) exit ! converged
-        if (i == me%maxiter) iflag = -2 ! max iterations reached
 
     end do
 
@@ -1500,7 +1506,7 @@
     fpre = fax
     fcur = fbx
 
-    do i = 1, me%maxiter
+    do i = 1, me%maxiter+1
 
         if (fpre*fcur < 0.0_wp) then
             xblk = xpre
@@ -1520,6 +1526,10 @@
         delta = (me%atol + me%rtol*abs(xcur))/2.0_wp
         sbis = (xblk - xcur)/2.0_wp
         if (abs(fcur) <= me%ftol .or. abs(sbis) < delta) exit ! converged
+        if (i > me%maxiter) then
+            iflag = -2 ! max iterations reached
+            exit
+        end if
 
         if (abs(spre) > delta .and. abs(fcur) < abs(fpre)) then
             if (xpre == xblk) then
@@ -1562,7 +1572,6 @@
 
         fcur = me%f(xcur)
         if (abs(fcur) <= me%ftol) exit ! converged
-        if (i == me%maxiter) iflag = -2 ! max iterations reached
 
     end do
 
@@ -1637,14 +1646,15 @@
             fm = fa
         end if
 
+        tol = 2.0_wp*me%rtol*abs(xm) + me%atol
+        tl = tol/abs(b-c)
+        if (tl > 0.5_wp) exit
+
         if (i == me%maxiter) then
             iflag = -2 ! max iterations reached
             exit
         end if
 
-        tol = 2.0_wp*me%rtol*abs(xm) + me%atol
-        tl = tol/abs(b-c)
-        if (tl > 0.5_wp) exit
         t = 0.5_wp ! use bisection unless we can use inverse quadratic below
 
         if (fa/=fb .and. fb/=fc) then
