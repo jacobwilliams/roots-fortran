@@ -44,9 +44,13 @@ program modab_edge_tests
     call ck_root('|f1| + |f2| overflows',       f_sym,     0.0_wp,      1.0_wp,      1.7_wp/2.2_wp)
     call ck_root('|f1| + |f2| overflows, wide', f_sym2,    -0.6_wp,     1.0_wp,      0.6_wp/1.62_wp)
 
-    ! Residuals large enough that the textbook secant numerator x1*y2 - y1*x2
-    ! overflows while the intersection itself is an ordinary interior point.
-    call ck_root('step-like huge residuals',    f_step,    0.0_wp,      1.0_wp,      0.25_wp)
+    ! Large abscissae and asymmetric residuals: the textbook secant numerator
+    ! x1*y2 - x2*y1 overflows while the secant point is an ordinary point of the
+    ! bracket. f is linear, so the first midpoint switches to A&B; the rational
+    ! step then falls back to safe_secant, because the product of distances in
+    ! its own formula overflows. The textbook secant would return +-Inf here.
+    call ck_root('secant numerator overflows',  f_secant,  1.0_wp*big,  1.7_wp*big,  1.2_wp*big)
+    call ck_root('secant numerator, negative',  f_secant_neg, -1.7_wp*big, -1.0_wp*big, -1.2_wp*big)
 
     ! A NaN residual has no usable sign, so the bracket cannot be updated and
     ! the solver must not report success.
@@ -104,16 +108,20 @@ contains
     f = 1.62_wp*big*x - 0.6_wp*big
     end function f_sym2
 
-    !! A near-discontinuity with residuals near the top of the exponent range.
-    function f_step(x) result(f)
+    !! f(x) = 10*(x/big - 1.2): residuals -2 and 5 at big and 1.7*big, so
+    !! |x*f| exceeds huge(); the root is 1.2*big.
+    function f_secant(x) result(f)
     real(wp),intent(in) :: x
     real(wp) :: f
-    if (x == 0.25_wp) then
-        f = 0.0_wp
-    else
-        f = sign(1.0e-8_wp*big, x - 0.25_wp)
-    end if
-    end function f_step
+    f = 10.0_wp*(x/big - 1.2_wp)
+    end function f_secant
+
+    !! Mirror of f_secant on the negative axis; the root is -1.2*big.
+    function f_secant_neg(x) result(f)
+    real(wp),intent(in) :: x
+    real(wp) :: f
+    f = 10.0_wp*(x/big + 1.2_wp)
+    end function f_secant_neg
 
     !! Finite endpoints of opposite sign, but NaN across the middle of the
     !! bracket, so the first bisection step produces a NaN residual.
