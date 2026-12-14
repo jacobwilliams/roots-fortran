@@ -65,16 +65,19 @@ jobs:
       run: |
         mkdir -p ${{ env.COV_DIR }}
         mv ./build/gfortran_*/*/* ${{ env.COV_DIR }}
-        lcov -ignore-errors mismatch --capture --initial --base-directory . --directory ${{ env.COV_DIR }} --output-file ${{ env.COV_DIR }}/coverage.base
-        lcov -ignore-errors mismatch --capture           --base-directory . --directory ${{ env.COV_DIR }} --output-file ${{ env.COV_DIR }}/coverage.capture
-        lcov -ignore-errors mismatch --add-tracefile ${{ env.COV_DIR }}/coverage.base --add-tracefile ${{ env.COV_DIR }}/coverage.capture --output-file ${{ env.COV_DIR }}/coverage.info
+        lcov --ignore-errors mismatch,inconsistent --capture --initial --base-directory . --directory ${{ env.COV_DIR }} --output-file ${{ env.COV_DIR }}/coverage.base
+        lcov --ignore-errors mismatch,inconsistent --capture           --base-directory . --directory ${{ env.COV_DIR }} --output-file ${{ env.COV_DIR }}/coverage.capture
+        lcov --ignore-errors mismatch,inconsistent --add-tracefile ${{ env.COV_DIR }}/coverage.base --add-tracefile ${{ env.COV_DIR }}/coverage.capture --output-file ${{ env.COV_DIR }}/coverage.info
       env:
         COV_DIR: build/coverage
 
     - name: Upload coverage report
-      uses: codecov/codecov-action@v3
+      uses: codecov/codecov-action@v5
       with:
         files: build/coverage/coverage.info
+        disable_search: true      # (only that file: it covers src/ only)
+        token: ${{ secrets.CODECOV_TOKEN }}
+        fail_ci_if_error: true
 
     - name: Build documentation
       run: ford ./ford.md
