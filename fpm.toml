@@ -12,7 +12,7 @@ auto-examples = false
 auto-tests = true
 
 [dev-dependencies]
-pyplot-fortran = { git = "https://github.com/jacobwilliams/pyplot-fortran", tag = "3.2.0" }
+pyplot-fortran = { git = "https://github.com/jacobwilliams/pyplot-fortran", tag = "3.8.0" }
 FACE = { git = "https://github.com/szaghi/FACE" }
 
 [library]
