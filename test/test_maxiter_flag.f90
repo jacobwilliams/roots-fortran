@@ -35,10 +35,6 @@ end type
 character(len=*), parameter :: methods(*) = [character(len=12) :: &
     'brent', 'brentq', 'brenth', 'chandrupatla', 'toms748']
 
-integer, parameter :: ntest = 6
-real(wp), parameter :: ax(ntest) = [0.0_wp, 2.0_wp, 0.0_wp, -1.0_wp, 0.0_wp, 0.0_wp]
-real(wp), parameter :: bx(ntest) = [1.0_wp, 3.0_wp, 2.0_wp,  1.0_wp, 1.0_wp, 1.0_wp]
-
 real(wp), parameter :: rtol(*) = [1.0e-13_wp, 1.0e-6_wp]
 real(wp), parameter :: ftol(*) = [0.0_wp, 1.0e-8_wp]
 
