@@ -2875,19 +2875,30 @@
 
         ! convergence check:
         root_found = me%converged(x1,x2)
+
+        ! A NaN residual has no usable sign, so the bracket cannot be updated
+        ! and [[same_sign]] must not be reached with it. It is tested before the
+        ! convergence exit, so that a successful exit never reports a NaN residual:
+        ! if the bracket has already converged, its better endpoint is returned.
+        if (is_nan(y3)) then
+            if (root_found) then
+                if (abs(f1) <= abs(f2)) then
+                    xzero = x1; fzero = f1
+                else
+                    xzero = x2; fzero = f2
+                end if
+            else
+                xzero = x3
+                fzero = y3
+                iflag = -1   ! error: the function returned NaN
+            end if
+            exit
+        end if
+
         if (root_found .or. i==me%maxiter) then
             xzero = x3
             fzero = y3
             if (.not. root_found) iflag = -2  ! max iterations reached
-            exit
-        end if
-
-        ! A NaN residual has no usable sign, so the bracket cannot be updated
-        ! and [[same_sign]] must not be reached with it.
-        if (is_nan(y3)) then
-            xzero = x3
-            fzero = y3
-            iflag = -1   ! error: the function returned NaN
             exit
         end if
 

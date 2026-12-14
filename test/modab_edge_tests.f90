@@ -9,14 +9,23 @@ program modab_edge_tests
 !! Those helpers are private to root_module, so this program reaches them only
 !! through the solver. The first case is decisive on its own: before
 !! safe_midpoint it returned +Inf. The rest pin down the behaviour of brackets
-!! and residuals at the extremes of binary64, where the old inline arithmetic
+!! and residuals at the extremes of the real kind, where the old inline arithmetic
 !! overflowed even though the mathematical answer is an ordinary finite number.
+!!
+!! The extremes and tolerances are relative to huge, tiny and epsilon of `wp`,
+!! so the tests compile and run with each of REAL32, REAL64 and REAL128.
 
     use root_module, only: wp => root_module_rk, root_scalar
     use ieee_arithmetic, only: ieee_value, ieee_quiet_nan, ieee_is_nan, &
                                ieee_positive_inf, ieee_negative_inf
 
     implicit none
+
+    real(wp),parameter :: big = huge(1.0_wp)/1.8_wp       !! 1e308 in binary64: 2*big overflows
+    real(wp),parameter :: small = tiny(1.0_wp)*1.0e8_wp   !! 2e-300 in binary64
+    real(wp),parameter :: tol = max(1.0e-14_wp, 10.0_wp*epsilon(1.0_wp))   !! solver atol and rtol
+    real(wp),parameter :: chk = max(1.0e-12_wp, 1000.0_wp*epsilon(1.0_wp)) !! accepted error of the root
+    real(wp),parameter :: w = 0.1_wp*tol                  !! width of a bracket that is already converged
 
     integer :: passed, total
 
@@ -26,8 +35,8 @@ program modab_edge_tests
     ! x1 + x2 overflows although both endpoints are finite. The naive midpoint
     ! (x1+x2)*0.5 becomes +Inf, the tolerance test then passes trivially and the
     ! solver returns +Inf. safe_midpoint computes 0.5*x1 + 0.5*x2 instead.
-    call ck_root('x1 + x2 overflows',           f_mid,     1.0e308_wp,  1.7e308_wp,  1.2e308_wp)
-    call ck_root('x1 + x2 overflows, negative', f_mid_neg, -1.7e308_wp, -1.0e308_wp, -1.2e308_wp)
+    call ck_root('x1 + x2 overflows',           f_mid,     1.0_wp*big,  1.7_wp*big,  1.2_wp*big)
+    call ck_root('x1 + x2 overflows, negative', f_mid_neg, -1.7_wp*big, -1.0_wp*big, -1.2_wp*big)
 
     ! |f1| + |f2| overflows, so the old symmetry factor divided by an infinite
     ! f2 - f1 and always saw a perfectly symmetric bracket. The switching test
@@ -42,6 +51,9 @@ program modab_edge_tests
     ! A NaN residual has no usable sign, so the bracket cannot be updated and
     ! the solver must not report success.
     call ck_rejects('NaN residual mid-solve',   f_nan,     0.0_wp,      1.0_wp)
+    ! A NaN residual after the bracket has converged: the solver reports success,
+    ! but with the better endpoint and its finite residual, not with the NaN.
+    call ck_root('NaN residual, converged',     f_nan_tiny, 0.0_wp,     w,           0.4_wp*w)
 
     ! Overflow and infinite residuals in the switching test.
     ! |ym| + |y3| overflows at the first midpoint while |ym - y3| is finite.
@@ -63,43 +75,43 @@ program modab_edge_tests
 
 contains
 
-    !! f(x) = x*1e-308 - 1.2; the root is 1.2e308 and x1 + x2 overflows.
+    !! f(x) = x/big - 1.2; the root is 1.2*big and x1 + x2 overflows.
     function f_mid(x) result(f)
     real(wp),intent(in) :: x
     real(wp) :: f
-    f = x*1.0e-308_wp - 1.2_wp
+    f = x/big - 1.2_wp
     end function f_mid
 
-    !! Mirror of f_mid on the negative axis; the root is -1.2e308.
+    !! Mirror of f_mid on the negative axis; the root is -1.2*big.
     function f_mid_neg(x) result(f)
     real(wp),intent(in) :: x
     real(wp) :: f
-    f = x*1.0e-308_wp + 1.2_wp
+    f = x/big + 1.2_wp
     end function f_mid_neg
 
-    !! Endpoint residuals -1.7e308 and 0.5e308: finite apart, overflowing summed.
+    !! Endpoint residuals -1.7*big and 0.5*big: finite apart, overflowing summed.
     !! Written so that no intermediate product overflows. The root is 1.7/2.2.
     function f_sym(x) result(f)
     real(wp),intent(in) :: x
     real(wp) :: f
-    f = 1.7e308_wp*(x - 1.0_wp) + 0.5e308_wp*x
+    f = 1.7_wp*big*(x - 1.0_wp) + 0.5_wp*big*x
     end function f_sym
 
-    !! Residuals -0.6e308 and 1.02e308 over an asymmetric bracket.
+    !! Residuals -1.572*big and 1.02*big over an asymmetric bracket.
     function f_sym2(x) result(f)
     real(wp),intent(in) :: x
     real(wp) :: f
-    f = 1.62e308_wp*x - 0.6e308_wp
+    f = 1.62_wp*big*x - 0.6_wp*big
     end function f_sym2
 
-    !! A near-discontinuity with residuals at the top of the exponent range.
+    !! A near-discontinuity with residuals near the top of the exponent range.
     function f_step(x) result(f)
     real(wp),intent(in) :: x
     real(wp) :: f
     if (x == 0.25_wp) then
         f = 0.0_wp
     else
-        f = sign(1.0e300_wp, x - 0.25_wp)
+        f = sign(1.0e-8_wp*big, x - 0.25_wp)
     end if
     end function f_step
 
@@ -115,6 +127,18 @@ contains
     end if
     end function f_nan
 
+    !! NaN inside the bracket [0, w], which is narrower than the tolerance, so the
+    !! first midpoint has a NaN residual although the bracket has already converged.
+    function f_nan_tiny(x) result(f)
+    real(wp),intent(in) :: x
+    real(wp) :: f
+    if (x > 0.0_wp .and. x < w) then
+        f = ieee_value(f, ieee_quiet_nan)
+    else
+        f = x - 0.4_wp*w
+    end if
+    end function f_nan_tiny
+
     !! Linear pieces up to huge(): |ym| + |y3| overflows at the first midpoint.
     function f_hump(x) result(f)
     real(wp),intent(in) :: x
@@ -126,11 +150,11 @@ contains
     end if
     end function f_hump
 
-    !! Residuals near +-1.7e308, so f2 - f1 overflows; the root is 0.3.
+    !! Residuals near +-1.7*big, so f2 - f1 overflows; the root is 0.3.
     function f_tanh(x) result(f)
     real(wp),intent(in) :: x
     real(wp) :: f
-    f = 1.7e308_wp*tanh(10.0_wp*(x - 0.3_wp))
+    f = 1.7_wp*big*tanh(10.0_wp*(x - 0.3_wp))
     end function f_tanh
 
     !! -Inf left of -0.5; the root is 0.1.
@@ -157,11 +181,11 @@ contains
     end if
     end function f_inf_both
 
-    !! Residuals of order 1e-300; the root is 0.2**(1/3).
+    !! Residuals of order `small`, 1e8 times tiny(); the root is 0.2**(1/3).
     function f_subnormal(x) result(f)
     real(wp),intent(in) :: x
     real(wp) :: f
-    f = 1.0e-300_wp*(x*x*x - 0.2_wp)
+    f = small*(x*x*x - 0.2_wp)
     end function f_subnormal
 
     !! f101: -x**2 for x < 0, 7x**2 otherwise; the root is 0.
@@ -175,7 +199,7 @@ contains
     end if
     end function f_tomov
 
-    !! Asserts the solver reports success and lands on the expected root.
+    !! Asserts the solver reports success with a non-NaN residual and lands on the expected root.
     subroutine ck_root(name, fun, ax, bx, want)
     character(len=*),intent(in) :: name
     procedure(fun_if) :: fun
@@ -185,19 +209,18 @@ contains
     integer :: iflag
 
     total = total + 1
-    call root_scalar('modab', fun, ax, bx, root, froot, iflag, &
-                     atol=1.0e-14_wp, rtol=1.0e-14_wp)
+    call root_scalar('modab', fun, ax, bx, root, froot, iflag, atol=tol, rtol=tol)
     scale = max(abs(want), 1.0_wp)
-    if (iflag == 0 .and. .not. ieee_is_nan(root) .and. &
-        abs(root - want) <= 1.0e-12_wp*scale) then
+    if (iflag == 0 .and. .not. ieee_is_nan(root) .and. .not. ieee_is_nan(froot) .and. &
+        abs(root - want) <= chk*scale) then
         passed = passed + 1
     else
-        write(*,'(A,A,A,ES24.17,A,ES24.17,A,I0)') 'FAIL ', name, &
-            ': got ', root, ' want ', want, ' iflag ', iflag
+        write(*,'(A,A,A,ES24.17,A,ES24.17,A,ES24.17,A,I0)') 'FAIL ', name, &
+            ': got ', root, ' f ', froot, ' want ', want, ' iflag ', iflag
     end if
     end subroutine ck_root
 
-    !! Asserts the solver refuses the bracket rather than returning a bogus root.
+    !! Asserts the solver reports failure rather than returning a bogus root.
     subroutine ck_rejects(name, fun, ax, bx)
     character(len=*),intent(in) :: name
     procedure(fun_if) :: fun
@@ -207,13 +230,12 @@ contains
     integer :: iflag
 
     total = total + 1
-    call root_scalar('modab', fun, ax, bx, root, froot, iflag, &
-                     atol=1.0e-14_wp, rtol=1.0e-14_wp)
-    if (iflag /= 0 .or. ieee_is_nan(root)) then
+    call root_scalar('modab', fun, ax, bx, root, froot, iflag, atol=tol, rtol=tol)
+    if (iflag /= 0) then
         passed = passed + 1
     else
-        write(*,'(A,A,A,ES24.17,A,I0)') 'FAIL ', name, &
-            ': reported success at ', root, ' iflag ', iflag
+        write(*,'(A,A,A,ES24.17,A,ES24.17,A,I0)') 'FAIL ', name, &
+            ': reported success at ', root, ' f ', froot, ' iflag ', iflag
     end if
     end subroutine ck_rejects
 
