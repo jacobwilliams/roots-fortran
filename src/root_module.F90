@@ -549,7 +549,7 @@
 
             iflag = 0
 
-        else if (fa*fb>0.0_wp) then
+        else if ((fa>0.0_wp .and. fb>0.0_wp) .or. (fa<0.0_wp .and. fb<0.0_wp)) then
 
             ! f(ax) and f(bx) do not have different signs
             iflag = -1
